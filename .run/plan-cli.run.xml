@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="plan CLI (T1 vs Gen.G)" type="js.build_tools.npm">
+    <package-json value="$PROJECT_DIR$/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="plan" />
+    </scripts>
+    <arguments value="-- --teamA T1 --teamB Gen.G --bo 5 --rule hard --seed 1" />
+    <node-interpreter value="project" />
+    <envs />
+    <method v="2" />
+  </configuration>
+</component>

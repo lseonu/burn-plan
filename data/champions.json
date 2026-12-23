@@ -1,0 +1,830 @@
+{
+ "ddragonVersion": "16.24.1",
+ "champions": [
+  {
+   "id": 1,
+   "key": "KSante",
+   "name": "K'Sante"
+  },
+  {
+   "id": 2,
+   "key": "Viego",
+   "name": "Viego"
+  },
+  {
+   "id": 3,
+   "key": "Aurora",
+   "name": "Aurora"
+  },
+  {
+   "id": 4,
+   "key": "Ashe",
+   "name": "Ashe"
+  },
+  {
+   "id": 5,
+   "key": "Braum",
+   "name": "Braum"
+  },
+  {
+   "id": 6,
+   "key": "Gnar",
+   "name": "Gnar"
+  },
+  {
+   "id": 7,
+   "key": "Nocturne",
+   "name": "Nocturne"
+  },
+  {
+   "id": 8,
+   "key": "Orianna",
+   "name": "Orianna"
+  },
+  {
+   "id": 9,
+   "key": "Varus",
+   "name": "Varus"
+  },
+  {
+   "id": 10,
+   "key": "Neeko",
+   "name": "Neeko"
+  },
+  {
+   "id": 11,
+   "key": "Jayce",
+   "name": "Jayce"
+  },
+  {
+   "id": 12,
+   "key": "Poppy",
+   "name": "Poppy"
+  },
+  {
+   "id": 13,
+   "key": "Rumble",
+   "name": "Rumble"
+  },
+  {
+   "id": 14,
+   "key": "Rakan",
+   "name": "Rakan"
+  },
+  {
+   "id": 15,
+   "key": "Rell",
+   "name": "Rell"
+  },
+  {
+   "id": 16,
+   "key": "Skarner",
+   "name": "Skarner"
+  },
+  {
+   "id": 17,
+   "key": "Vi",
+   "name": "Vi"
+  },
+  {
+   "id": 18,
+   "key": "Kalista",
+   "name": "Kalista"
+  },
+  {
+   "id": 19,
+   "key": "XinZhao",
+   "name": "Xin Zhao"
+  },
+  {
+   "id": 20,
+   "key": "MonkeyKing",
+   "name": "Wukong"
+  },
+  {
+   "id": 21,
+   "key": "Maokai",
+   "name": "Maokai"
+  },
+  {
+   "id": 22,
+   "key": "Ambessa",
+   "name": "Ambessa"
+  },
+  {
+   "id": 23,
+   "key": "Jhin",
+   "name": "Jhin"
+  },
+  {
+   "id": 24,
+   "key": "Viktor",
+   "name": "Viktor"
+  },
+  {
+   "id": 25,
+   "key": "MissFortune",
+   "name": "Miss Fortune"
+  },
+  {
+   "id": 26,
+   "key": "Caitlyn",
+   "name": "Caitlyn"
+  },
+  {
+   "id": 27,
+   "key": "Alistar",
+   "name": "Alistar"
+  },
+  {
+   "id": 28,
+   "key": "Corki",
+   "name": "Corki"
+  },
+  {
+   "id": 29,
+   "key": "Sejuani",
+   "name": "Sejuani"
+  },
+  {
+   "id": 30,
+   "key": "Yone",
+   "name": "Yone"
+  },
+  {
+   "id": 31,
+   "key": "Aatrox",
+   "name": "Aatrox"
+  },
+  {
+   "id": 32,
+   "key": "Zyra",
+   "name": "Zyra"
+  },
+  {
+   "id": 33,
+   "key": "Ziggs",
+   "name": "Ziggs"
+  },
+  {
+   "id": 34,
+   "key": "Leona",
+   "name": "Leona"
+  },
+  {
+   "id": 35,
+   "key": "Jax",
+   "name": "Jax"
+  },
+  {
+   "id": 36,
+   "key": "Sylas",
+   "name": "Sylas"
+  },
+  {
+   "id": 37,
+   "key": "Jinx",
+   "name": "Jinx"
+  },
+  {
+   "id": 38,
+   "key": "Akali",
+   "name": "Akali"
+  },
+  {
+   "id": 39,
+   "key": "Kaisa",
+   "name": "Kai'Sa"
+  },
+  {
+   "id": 40,
+   "key": "Renekton",
+   "name": "Renekton"
+  },
+  {
+   "id": 41,
+   "key": "Pantheon",
+   "name": "Pantheon"
+  },
+  {
+   "id": 42,
+   "key": "Vladimir",
+   "name": "Vladimir"
+  },
+  {
+   "id": 43,
+   "key": "Ezreal",
+   "name": "Ezreal"
+  },
+  {
+   "id": 44,
+   "key": "Galio",
+   "name": "Galio"
+  },
+  {
+   "id": 45,
+   "key": "Renata",
+   "name": "Renata Glasc"
+  },
+  {
+   "id": 46,
+   "key": "LeeSin",
+   "name": "Lee Sin"
+  },
+  {
+   "id": 47,
+   "key": "Taliyah",
+   "name": "Taliyah"
+  },
+  {
+   "id": 48,
+   "key": "Gragas",
+   "name": "Gragas"
+  },
+  {
+   "id": 49,
+   "key": "Volibear",
+   "name": "Volibear"
+  },
+  {
+   "id": 50,
+   "key": "Karma",
+   "name": "Karma"
+  },
+  {
+   "id": 51,
+   "key": "Udyr",
+   "name": "Udyr"
+  },
+  {
+   "id": 52,
+   "key": "Lulu",
+   "name": "Lulu"
+  },
+  {
+   "id": 53,
+   "key": "Zac",
+   "name": "Zac"
+  },
+  {
+   "id": 54,
+   "key": "Twitch",
+   "name": "Twitch"
+  },
+  {
+   "id": 55,
+   "key": "Azir",
+   "name": "Azir"
+  },
+  {
+   "id": 56,
+   "key": "Blitzcrank",
+   "name": "Blitzcrank"
+  },
+  {
+   "id": 57,
+   "key": "Pyke",
+   "name": "Pyke"
+  },
+  {
+   "id": 58,
+   "key": "Draven",
+   "name": "Draven"
+  },
+  {
+   "id": 59,
+   "key": "Nautilus",
+   "name": "Nautilus"
+  },
+  {
+   "id": 60,
+   "key": "Leblanc",
+   "name": "LeBlanc"
+  },
+  {
+   "id": 61,
+   "key": "Kindred",
+   "name": "Kindred"
+  },
+  {
+   "id": 62,
+   "key": "Ahri",
+   "name": "Ahri"
+  },
+  {
+   "id": 63,
+   "key": "Aphelios",
+   "name": "Aphelios"
+  },
+  {
+   "id": 64,
+   "key": "Thresh",
+   "name": "Thresh"
+  },
+  {
+   "id": 65,
+   "key": "Tristana",
+   "name": "Tristana"
+  },
+  {
+   "id": 66,
+   "key": "Nidalee",
+   "name": "Nidalee"
+  },
+  {
+   "id": 67,
+   "key": "Sivir",
+   "name": "Sivir"
+  },
+  {
+   "id": 68,
+   "key": "Karthus",
+   "name": "Karthus"
+  },
+  {
+   "id": 69,
+   "key": "Xayah",
+   "name": "Xayah"
+  },
+  {
+   "id": 70,
+   "key": "Ornn",
+   "name": "Ornn"
+  },
+  {
+   "id": 71,
+   "key": "Brand",
+   "name": "Brand"
+  },
+  {
+   "id": 72,
+   "key": "Yasuo",
+   "name": "Yasuo"
+  },
+  {
+   "id": 73,
+   "key": "Bard",
+   "name": "Bard"
+  },
+  {
+   "id": 74,
+   "key": "Syndra",
+   "name": "Syndra"
+  },
+  {
+   "id": 75,
+   "key": "Ivern",
+   "name": "Ivern"
+  },
+  {
+   "id": 76,
+   "key": "Smolder",
+   "name": "Smolder"
+  },
+  {
+   "id": 77,
+   "key": "Sion",
+   "name": "Sion"
+  },
+  {
+   "id": 78,
+   "key": "Zeri",
+   "name": "Zeri"
+  },
+  {
+   "id": 79,
+   "key": "JarvanIV",
+   "name": "Jarvan IV"
+  },
+  {
+   "id": 80,
+   "key": "Lucian",
+   "name": "Lucian"
+  },
+  {
+   "id": 81,
+   "key": "Xerath",
+   "name": "Xerath"
+  },
+  {
+   "id": 82,
+   "key": "Elise",
+   "name": "Elise"
+  },
+  {
+   "id": 83,
+   "key": "Hwei",
+   "name": "Hwei"
+  },
+  {
+   "id": 84,
+   "key": "Gangplank",
+   "name": "Gangplank"
+  },
+  {
+   "id": 85,
+   "key": "Swain",
+   "name": "Swain"
+  },
+  {
+   "id": 86,
+   "key": "Lux",
+   "name": "Lux"
+  },
+  {
+   "id": 87,
+   "key": "Lillia",
+   "name": "Lillia"
+  },
+  {
+   "id": 88,
+   "key": "Sett",
+   "name": "Sett"
+  },
+  {
+   "id": 89,
+   "key": "Zilean",
+   "name": "Zilean"
+  },
+  {
+   "id": 90,
+   "key": "Rengar",
+   "name": "Rengar"
+  },
+  {
+   "id": 91,
+   "key": "Malphite",
+   "name": "Malphite"
+  },
+  {
+   "id": 92,
+   "key": "Camille",
+   "name": "Camille"
+  },
+  {
+   "id": 93,
+   "key": "Garen",
+   "name": "Garen"
+  },
+  {
+   "id": 94,
+   "key": "TahmKench",
+   "name": "Tahm Kench"
+  },
+  {
+   "id": 95,
+   "key": "Ryze",
+   "name": "Ryze"
+  },
+  {
+   "id": 96,
+   "key": "Nilah",
+   "name": "Nilah"
+  },
+  {
+   "id": 97,
+   "key": "Seraphine",
+   "name": "Seraphine"
+  },
+  {
+   "id": 98,
+   "key": "Cassiopeia",
+   "name": "Cassiopeia"
+  },
+  {
+   "id": 99,
+   "key": "Tryndamere",
+   "name": "Tryndamere"
+  },
+  {
+   "id": 100,
+   "key": "Olaf",
+   "name": "Olaf"
+  },
+  {
+   "id": 101,
+   "key": "Khazix",
+   "name": "Kha'Zix"
+  },
+  {
+   "id": 102,
+   "key": "Zoe",
+   "name": "Zoe"
+  },
+  {
+   "id": 103,
+   "key": "Urgot",
+   "name": "Urgot"
+  },
+  {
+   "id": 104,
+   "key": "Nami",
+   "name": "Nami"
+  },
+  {
+   "id": 105,
+   "key": "Kennen",
+   "name": "Kennen"
+  },
+  {
+   "id": 106,
+   "key": "KogMaw",
+   "name": "Kog'Maw"
+  },
+  {
+   "id": 107,
+   "key": "Irelia",
+   "name": "Irelia"
+  },
+  {
+   "id": 108,
+   "key": "Mordekaiser",
+   "name": "Mordekaiser"
+  },
+  {
+   "id": 109,
+   "key": "Yuumi",
+   "name": "Yuumi"
+  },
+  {
+   "id": 110,
+   "key": "Gwen",
+   "name": "Gwen"
+  },
+  {
+   "id": 111,
+   "key": "Riven",
+   "name": "Riven"
+  },
+  {
+   "id": 112,
+   "key": "Senna",
+   "name": "Senna"
+  },
+  {
+   "id": 113,
+   "key": "TwistedFate",
+   "name": "Twisted Fate"
+  },
+  {
+   "id": 114,
+   "key": "Anivia",
+   "name": "Anivia"
+  },
+  {
+   "id": 115,
+   "key": "Janna",
+   "name": "Janna"
+  },
+  {
+   "id": 116,
+   "key": "Chogath",
+   "name": "Cho'Gath"
+  },
+  {
+   "id": 117,
+   "key": "Amumu",
+   "name": "Amumu"
+  },
+  {
+   "id": 118,
+   "key": "Shen",
+   "name": "Shen"
+  },
+  {
+   "id": 119,
+   "key": "Diana",
+   "name": "Diana"
+  },
+  {
+   "id": 120,
+   "key": "Mel",
+   "name": "Mel"
+  },
+  {
+   "id": 121,
+   "key": "Lissandra",
+   "name": "Lissandra"
+  },
+  {
+   "id": 122,
+   "key": "Soraka",
+   "name": "Soraka"
+  },
+  {
+   "id": 123,
+   "key": "Taric",
+   "name": "Taric"
+  },
+  {
+   "id": 124,
+   "key": "Warwick",
+   "name": "Warwick"
+  },
+  {
+   "id": 125,
+   "key": "Fiora",
+   "name": "Fiora"
+  },
+  {
+   "id": 126,
+   "key": "Annie",
+   "name": "Annie"
+  },
+  {
+   "id": 127,
+   "key": "Kled",
+   "name": "Kled"
+  },
+  {
+   "id": 128,
+   "key": "Vayne",
+   "name": "Vayne"
+  },
+  {
+   "id": 129,
+   "key": "Trundle",
+   "name": "Trundle"
+  },
+  {
+   "id": 130,
+   "key": "AurelionSol",
+   "name": "Aurelion Sol"
+  },
+  {
+   "id": 131,
+   "key": "Vex",
+   "name": "Vex"
+  },
+  {
+   "id": 132,
+   "key": "Shyvana",
+   "name": "Shyvana"
+  },
+  {
+   "id": 133,
+   "key": "Zed",
+   "name": "Zed"
+  },
+  {
+   "id": 134,
+   "key": "Kayle",
+   "name": "Kayle"
+  },
+  {
+   "id": 135,
+   "key": "Quinn",
+   "name": "Quinn"
+  },
+  {
+   "id": 136,
+   "key": "Kassadin",
+   "name": "Kassadin"
+  },
+  {
+   "id": 137,
+   "key": "Naafiri",
+   "name": "Naafiri"
+  },
+  {
+   "id": 138,
+   "key": "Singed",
+   "name": "Singed"
+  },
+  {
+   "id": 139,
+   "key": "DrMundo",
+   "name": "Dr. Mundo"
+  },
+  {
+   "id": 140,
+   "key": "Yorick",
+   "name": "Yorick"
+  },
+  {
+   "id": 141,
+   "key": "Fiddlesticks",
+   "name": "Fiddlesticks"
+  },
+  {
+   "id": 142,
+   "key": "Milio",
+   "name": "Milio"
+  },
+  {
+   "id": 143,
+   "key": "Graves",
+   "name": "Graves"
+  },
+  {
+   "id": 144,
+   "key": "Nasus",
+   "name": "Nasus"
+  },
+  {
+   "id": 145,
+   "key": "Talon",
+   "name": "Talon"
+  },
+  {
+   "id": 146,
+   "key": "Malzahar",
+   "name": "Malzahar"
+  },
+  {
+   "id": 147,
+   "key": "Veigar",
+   "name": "Veigar"
+  },
+  {
+   "id": 148,
+   "key": "Morgana",
+   "name": "Morgana"
+  },
+  {
+   "id": 149,
+   "key": "Heimerdinger",
+   "name": "Heimerdinger"
+  },
+  {
+   "id": 150,
+   "key": "Nunu",
+   "name": "Nunu & Willump"
+  },
+  {
+   "id": 151,
+   "key": "Ekko",
+   "name": "Ekko"
+  },
+  {
+   "id": 152,
+   "key": "Yunara",
+   "name": "Yunara"
+  },
+  {
+   "id": 153,
+   "key": "Darius",
+   "name": "Darius"
+  },
+  {
+   "id": 154,
+   "key": "Hecarim",
+   "name": "Hecarim"
+  },
+  {
+   "id": 155,
+   "key": "Qiyana",
+   "name": "Qiyana"
+  },
+  {
+   "id": 156,
+   "key": "RekSai",
+   "name": "Rek'Sai"
+  },
+  {
+   "id": 157,
+   "key": "Rammus",
+   "name": "Rammus"
+  },
+  {
+   "id": 158,
+   "key": "Zaahen",
+   "name": "Zaahen"
+  },
+  {
+   "id": 159,
+   "key": "Sona",
+   "name": "Sona"
+  },
+  {
+   "id": 160,
+   "key": "Illaoi",
+   "name": "Illaoi"
+  },
+  {
+   "id": 161,
+   "key": "Fizz",
+   "name": "Fizz"
+  },
+  {
+   "id": 162,
+   "key": "Velkoz",
+   "name": "Vel'Koz"
+  },
+  {
+   "id": 163,
+   "key": "Locke",
+   "name": "Locke"
+  },
+  {
+   "id": 164,
+   "key": "Samira",
+   "name": "Samira"
+  },
+  {
+   "id": 165,
+   "key": "Belveth",
+   "name": "Bel'Veth"
+  }
+ ]
+}

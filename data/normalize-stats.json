@@ -1,0 +1,16 @@
+{
+ "gamesIn": 5585,
+ "gamesOut": 4905,
+ "duplicateGames": 680,
+ "skippedNoWinner": 0,
+ "picksFromPlayersTable": 13950,
+ "picksFromPositional": 35100,
+ "roleAgreement": {
+  "compared": 13950,
+  "agreed": 13950
+ },
+ "unmapped": [],
+ "incompleteGames": 0,
+ "tournamentsWithData": 73,
+ "tournamentsWithoutData": []
+}

@@ -1,0 +1,97 @@
+{
+ "cutoff": "2026-06-01",
+ "trainRange": {
+  "from": "2025-01-12",
+  "to": "2026-05-31"
+ },
+ "testRange": {
+  "from": "2026-06-01",
+  "to": "2026-11-14"
+ },
+ "nSeries": 338,
+ "nGames": 938,
+ "nPicks": 9380,
+ "nTrainGames": 3754,
+ "perRole": {
+  "TOP": {
+   "n": 1876,
+   "model": {
+    "top1": 0.13326226012793177,
+    "top3": 0.31130063965884863,
+    "top5": 0.5197228144989339
+   },
+   "baseline": {
+    "top1": 0.1396588486140725,
+    "top3": 0.33955223880597013,
+    "top5": 0.4978678038379531
+   }
+  },
+  "JUNGLE": {
+   "n": 1876,
+   "model": {
+    "top1": 0.15085287846481876,
+    "top3": 0.423773987206823,
+    "top5": 0.6305970149253731
+   },
+   "baseline": {
+    "top1": 0.10767590618336886,
+    "top3": 0.31982942430703626,
+    "top5": 0.511727078891258
+   }
+  },
+  "MID": {
+   "n": 1876,
+   "model": {
+    "top1": 0.16098081023454158,
+    "top3": 0.27878464818763327,
+    "top5": 0.43923240938166314
+   },
+   "baseline": {
+    "top1": 0.09008528784648187,
+    "top3": 0.2521321961620469,
+    "top5": 0.40458422174840086
+   }
+  },
+  "BOT": {
+   "n": 1876,
+   "model": {
+    "top1": 0.1657782515991471,
+    "top3": 0.38646055437100213,
+    "top5": 0.5357142857142857
+   },
+   "baseline": {
+    "top1": 0.12526652452025586,
+    "top3": 0.31716417910447764,
+    "top5": 0.47654584221748403
+   }
+  },
+  "SUPPORT": {
+   "n": 1876,
+   "model": {
+    "top1": 0.12899786780383796,
+    "top3": 0.3342217484008529,
+    "top5": 0.4957356076759062
+   },
+   "baseline": {
+    "top1": 0.11993603411513859,
+    "top3": 0.27025586353944564,
+    "top5": 0.3853944562899787
+   }
+  }
+ },
+ "overall": {
+  "model": {
+   "top1": 0.14797441364605543,
+   "top3": 0.346908315565032,
+   "top5": 0.5242004264392324
+  },
+  "baseline": {
+   "top1": 0.11652452025586355,
+   "top3": 0.2997867803837953,
+   "top5": 0.4552238805970149
+  }
+ },
+ "datasetHash": "b50f59c9804e243e6ea446bd33399e2965a57f37b5592d92eef315b38a80e04c",
+ "generatedAt": "2026-12-22T21:26:48.729Z",
+ "method": "Features, logit and Elo fit only on games before the cutoff (features frozen at the cutoff). For each held-out game in a Fearless tournament (detected hard/soft), each actual pick is ranked among champions available under the detected rule given earlier games of that series. Baseline: the player's most-played available champions before the cutoff, padded with the role's most-played champions."
+}
