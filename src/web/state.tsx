@@ -3,7 +3,7 @@ import type { Dataset } from '../core/schema';
 import type { RuleVariant } from '../core/rules';
 import type { ScoreWeights } from '../core/pipeline';
 import { createSeries, recordGame, type LedgerState } from '../core/ledger';
-import type { BacktestFile } from './data';
+import type { BacktestFile, GridAggregatesFile } from './data';
 import type { ModelParams } from './protocol';
 import { dayAfterLastGame, detectedRuleFor, quickStartPair } from './lib';
 import { decodeState, type SharedState } from './share';
@@ -14,7 +14,7 @@ export interface SetupState {
   seed: number; sims: number; weights: ScoreWeights; denialWeight: number; model: ModelParams; asOf: string;
 }
 
-export interface AppData { dataset: Dataset; backtest: BacktestFile | null; ddragonVersion: string }
+export interface AppData { dataset: Dataset; backtest: BacktestFile | null; grid: GridAggregatesFile | null; ddragonVersion: string }
 
 interface Ctx {
   data: AppData;
@@ -31,8 +31,8 @@ interface Ctx {
 const AppCtx = createContext<Ctx | null>(null);
 export const DEFAULT_WEIGHTS: ScoreWeights = { wWR: 2, wComfort: 1, wMeta: 1 };
 export const DEFAULT_MODEL: ModelParams = { alpha: 10, halfLife: 90 };
-const SETUP_KEY = 'fearless-ledger:setup:v1';
-const LEDGER_KEY = 'fearless-ledger:ledger:v1';
+const SETUP_KEY = 'burn-plan:setup:v1';
+const LEDGER_KEY = 'burn-plan:ledger:v1';
 
 function load<T>(key: string): T | null {
   try { const s = localStorage.getItem(key); return s ? (JSON.parse(s) as T) : null; } catch { return null; }

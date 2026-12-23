@@ -1,0 +1,39 @@
+WebStorm 2026.3.2 headless inspection (inspect.sh, profile .idea/inspectionProfiles/Project_Default.xml)
+Run before the fix pass, 2026-12-23
+
+DuplicatedCode             scripts/backtest-lib.ts:21  Duplicate code: lines 21-24
+DuplicatedCode             src/core/logit.ts:44  Duplicate code: lines 44-47
+ExceptionCaughtLocallyJS   scripts/cargo.ts:77  'throw' of exception caught locally
+ExceptionCaughtLocallyJS   scripts/cargo.ts:78  'throw' of exception caught locally
+ExceptionCaughtLocallyJS   scripts/cargo.ts:84  'throw' of exception caught locally
+ExceptionCaughtLocallyJS   scripts/cargo.ts:89  'throw' of exception caught locally
+GrazieInspection           src/core/plan.ts:4  Unpaired symbol: ''' seems to be missing
+GrazieInspection           docs/WORKFLOW_STORY.md:50  This word is normally spelled as one.
+GrazieInspection           docs/WORKFLOW_STORY.md:89  You've repeated a verb. Did you mean to only write one of them?
+GrazieInspection           JUNIE_TASKS.md:32  In American English, 'afterward' is the preferred variant. 'Afterwards' is more commonly used in British Engli
+GrazieInspection           src/core/logit.ts:206  If a new sentence starts here, add a space and start with an uppercase letter.
+GrazieInspection           README.md:55  This word is normally spelled as one.
+GrazieInspection           tests/fixtures/synthetic-grid-events.ts:2  This word is normally spelled as one.
+GrazieInspection           tests/e2e/smoke.spec.ts:89  The usual preposition to use after "Fill" is "with", not "both". Did you mean 'Fill both drafts with'?
+HtmlDeprecatedTag          scripts/grid-aggregate.ts:42  Obsolete tag #loc
+HtmlUnknownAnchorTarget    src/web/components/Layout.tsx:14  Cannot resolve anchor #/
+HtmlUnknownTarget          index.html:5  Cannot resolve file 'favicon.svg'
+JSUnusedGlobalSymbols      tests/e2e/playwright.config.ts:4  Unused default export
+JSUnusedGlobalSymbols      src/core/rng.ts:14  Unused function sampleIndex
+JSUnusedGlobalSymbols      src/web/components/ui.tsx:76  Unused function TeamDot
+JSUnusedGlobalSymbols      src/core/features.ts:226  Unused method mainRole
+JSUnusedGlobalSymbols      tests/fixtures/synthetic-grid-events.ts:9  Unused constant SYNTHETIC
+JSUnusedGlobalSymbols      src/core/pipeline.ts:252  Unused function isSeriesComplete
+JSUnusedGlobalSymbols      src/web/lib.ts:48  Unused function championMaps
+JSUnusedLocalSymbols       src/web/pages/Replay.tsx:80  Unused parameter n
+TrivialIfJS                src/core/plan.ts:78  <code>if</code> statement can be simplified
+UndefinedParamsPresent     .github/workflows/ci.yml:22  Undefined parameter: "node-version"
+UndefinedParamsPresent     .github/workflows/ci.yml:23  Undefined parameter: "cache"
+UndefinedParamsPresent     .github/workflows/ci.yml:34  Undefined parameter: "path"
+UndefinedParamsPresent     .github/workflows/ci.yml:45  Undefined parameter: "node-version"
+UndefinedParamsPresent     .github/workflows/ci.yml:46  Undefined parameter: "cache"
+VulnerableLibrariesLocal   package.json:43  Dependency npm:vite:5.4.21 is vulnerable , safe version 6.4.6
+VulnerableLibrariesLocal   package.json:44  Dependency npm:vitest:2.1.9 is vulnerable , safe version 4.1.11
+XmlDeprecatedElement       scripts/grid-aggregate.ts:42  The tag is marked as deprecated
+
+Total: 34

@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # actions/setup-node inputs, not resolvable offline
+      # noinspection UndefinedParamsPresent
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -28,6 +30,8 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+      # actions/upload-pages-artifact input, not resolvable offline
+      # noinspection UndefinedParamsPresent
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -40,6 +44,8 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+      # actions/setup-node inputs, not resolvable offline
+      # noinspection UndefinedParamsPresent
       - uses: actions/setup-node@v4
         with:
           node-version: 20

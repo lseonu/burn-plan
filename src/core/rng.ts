@@ -9,14 +9,3 @@ export function mulberry32(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-/** Sample an index from non-negative weights; returns -1 if all weights are 0. */
-export function sampleIndex(weights: ArrayLike<number>, rand: () => number, n = weights.length): number {
-  let total = 0;
-  for (let i = 0; i < n; i++) total += weights[i]!;
-  if (!(total > 0)) return -1;
-  let r = rand() * total;
-  for (let i = 0; i < n; i++) { r -= weights[i]!; if (r < 0) return i; }
-  for (let i = n - 1; i >= 0; i--) if (weights[i]! > 0) return i;
-  return -1;
-}

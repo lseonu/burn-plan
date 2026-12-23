@@ -1,0 +1,10 @@
+WebStorm 2026.3.2 headless inspection (inspect.sh, profile .idea/inspectionProfiles/Project_Default.xml)
+Run after the fix pass, 2026-12-23, on a fresh copy of the working tree (no IDE cache)
+
+UndefinedParamsPresent     .github/workflows/ci.yml:25  Undefined parameter: "node-version"  [node-version: 20]
+UndefinedParamsPresent     .github/workflows/ci.yml:26  Undefined parameter: "cache"  [cache: npm]
+UndefinedParamsPresent     .github/workflows/ci.yml:39  Undefined parameter: "path"  [path: dist]
+UndefinedParamsPresent     .github/workflows/ci.yml:52  Undefined parameter: "node-version"  [node-version: 20]
+UndefinedParamsPresent     .github/workflows/ci.yml:53  Undefined parameter: "cache"  [cache: npm]
+
+Total: 5

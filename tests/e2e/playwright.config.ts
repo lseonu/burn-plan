@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;
+// noinspection JSUnusedGlobalSymbols - Playwright loads this default export from the config file
 export default defineConfig({
   testDir: '.',
   timeout: 120_000,

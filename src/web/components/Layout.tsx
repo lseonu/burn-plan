@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
-export const RIOT_DISCLAIMER = "Fearless Ledger isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.";
+export const RIOT_DISCLAIMER = "Burn Plan isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.";
 
 const NAV = [
   ['/', 'Setup'], ['/plan', 'Plan'], ['/ledger', 'Live Ledger'], ['/replay', 'Replay'], ['/scouting', 'Scouting'], ['/model', 'Model Card'],
@@ -11,13 +11,13 @@ export function Header({ nav = true }: { nav?: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
       <div className="mx-auto flex max-w-[1640px] items-center justify-between gap-6 px-6 py-3">
-        <a href="#/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} className="rounded-lg" />
           <div>
-            <div className="text-base font-bold tracking-tight text-slate-50">Fearless Ledger</div>
+            <div className="text-base font-bold tracking-tight text-slate-50">Burn Plan</div>
             <div className="text-xs text-slate-400">Plan the whole Fearless series, not just the next pick</div>
           </div>
-        </a>
+        </Link>
         {nav && (
           <nav className="flex flex-wrap gap-1 text-sm" aria-label="Main">
             {NAV.map(([to, label]) => (
@@ -33,7 +33,7 @@ export function Header({ nav = true }: { nav?: boolean }) {
   );
 }
 
-export function Footer({ attribution }: { attribution?: string }) {
+export function Footer({ attribution, gridNote }: { attribution?: string; gridNote?: string }) {
   return (
     <footer className="mt-12 border-t border-slate-800 bg-slate-950">
       <div className="mx-auto max-w-[1640px] space-y-2 px-6 py-6 text-xs leading-relaxed text-slate-500">
@@ -42,8 +42,9 @@ export function Footer({ attribution }: { attribution?: string }) {
           {attribution ?? 'Match data from Leaguepedia (lol.fandom.com), CC BY-SA 3.0.'}{' '}
           <a className="text-slate-400 underline hover:text-slate-200" href="https://lol.fandom.com/" target="_blank" rel="noreferrer">Leaguepedia</a> ·{' '}
           <a className="text-slate-400 underline hover:text-slate-200" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>.
-          Champion icons load at runtime from Riot Data Dragon. GRID data: not used. Free, non-commercial, open source (MIT).
+          Champion icons load at runtime from Riot Data Dragon. Free, non-commercial, open source (MIT).
         </p>
+        <p data-testid="grid-attribution">{gridNote ?? 'GRID data: not used.'}</p>
       </div>
     </footer>
   );

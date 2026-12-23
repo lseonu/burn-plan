@@ -45,11 +45,6 @@ export function quickStartPair(d: Dataset): [number, number] | null {
   return s ? [s.teamA, s.teamB] : null;
 }
 
-export function championMaps(d: Dataset) {
-  const byId = new Map(d.champions.map((c) => [c.id, c]));
-  return { byId, name: (id: number) => byId.get(id)?.name ?? `#${id}`, key: (id: number) => byId.get(id)?.key ?? '' };
-}
-
 export function latestLineup(d: Dataset, teamId: number, asOf?: string): Partial<Record<Role, number>> {
   let best: { date: string; id: number } | null = null;
   for (const g of d.games) {

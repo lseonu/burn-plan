@@ -1,7 +1,7 @@
 /**
  * Series planner: exact assignment of (game, role) slots to champions.
  *   weight = P(g played)·P(c available to us at g)·score(player_r, c)
- *          + [hard only] denialWeight·Σ_{g'>g} P(g' played)·P(c available to them at g')·oppEdge(c)
+ *          + [hard only] denialWeight·Σ over later games h of P(h played)·P(c available to them at h)·oppEdge(c)
  */
 import { ROLES, type Role } from './schema';
 import type { RuleVariant } from './rules';
@@ -75,8 +75,7 @@ export function buildPlan(input: PlanInput): Plan {
   const forbidden = (g: number, ri: number, c: number): boolean => {
     const r = roles[ri];
     if (!r || !r.viable[c]) return true;
-    if (!isResetGame(g) && input.burned.has(c)) return true;
-    return false;
+    return !isResetGame(g) && input.burned.has(c);
   };
 
   const describe = (g: number, ri: number, c: number, label: PlanLabel): PlanOption => {

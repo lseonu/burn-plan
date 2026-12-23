@@ -77,7 +77,7 @@ export function ReplayPage() {
             </div>
           </div>
           <ul className="mt-3 max-h-[560px] space-y-1 overflow-auto pr-1" data-testid="series-list">
-            {filtered.slice(0, 300).map(({ s, n, complete }) => (
+            {filtered.slice(0, 300).map(({ s, complete }) => (
               <li key={s.id}>
                 <button disabled={!complete} onClick={() => { setSeriesId(s.id); setStep(0); }} data-testid="series-item"
                   className={`w-full rounded-lg px-3 py-2 text-left text-sm ring-1 ${seriesId === s.id ? 'bg-amber-400/10 ring-amber-400/50' : 'bg-slate-950/60 ring-slate-800 hover:bg-slate-800'} disabled:cursor-not-allowed disabled:opacity-50`}>

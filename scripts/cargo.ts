@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 export const CARGO_ENDPOINT = 'https://lol.fandom.com/api.php';
 export const USER_AGENT =
-  'FearlessLedger/0.1 (open-source hackathon project; non-commercial; contact: https://github.com/lseonu/fearless-ledger)';
+  'BurnPlan/0.1 (open-source hackathon project; non-commercial; contact: https://github.com/lseonu/burn-plan)';
 
 export interface CargoQuery {
   tables: string;
@@ -52,6 +52,9 @@ export class CargoError extends Error {
   }
 }
 
+/** Outcome of one request attempt: errors are returned, not thrown, so retries stay plain control flow. */
+type Attempt = { ok: true; json: unknown } | { ok: false; error: unknown };
+
 export class CargoClient {
   private lastRequestAt = Number.NEGATIVE_INFINITY;
   public networkRequests = 0;
@@ -66,37 +69,46 @@ export class CargoClient {
     this.lastRequestAt = this.deps.now();
   }
 
+  /** One request, reported as a value: the parsed JSON or the error to retry on. */
+  private async attempt(url: string): Promise<Attempt> {
+    const res = await this.deps.fetchImpl(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' } });
+    if (res.status === 429 || res.status >= 500) return { ok: false, error: new CargoError(`HTTP ${res.status}`, true) };
+    if (res.status !== 200) return { ok: false, error: new CargoError(`HTTP ${res.status}`, false) };
+    const text = await res.text();
+    let json: unknown;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      return { ok: false, error: new CargoError('Response was not JSON (possibly blocked)', true) };
+    }
+    const err = (json as { error?: { code?: string; info?: string } }).error;
+    if (err) {
+      const retry = err.code === 'ratelimited' || /rate/i.test(err.info ?? '');
+      return { ok: false, error: new CargoError(`Cargo error ${err.code}: ${err.info ?? ''}`, retry) };
+    }
+    return { ok: true, json };
+  }
+
   /** One request with retries (exponential backoff + jitter) on 429/5xx/ratelimited. */
   async requestJson(url: string): Promise<unknown> {
     let lastErr: unknown;
     for (let attempt = 1; attempt <= this.deps.maxAttempts; attempt++) {
       await this.throttle();
       this.networkRequests++;
+      let outcome: Attempt;
       try {
-        const res = await this.deps.fetchImpl(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' } });
-        if (res.status === 429 || res.status >= 500) throw new CargoError(`HTTP ${res.status}`, true);
-        if (res.status !== 200) throw new CargoError(`HTTP ${res.status}`, false);
-        const text = await res.text();
-        let json: unknown;
-        try {
-          json = JSON.parse(text);
-        } catch {
-          throw new CargoError('Response was not JSON (possibly blocked)', true);
-        }
-        const err = (json as { error?: { code?: string; info?: string } }).error;
-        if (err) {
-          const retry = err.code === 'ratelimited' || /rate/i.test(err.info ?? '');
-          throw new CargoError(`Cargo error ${err.code}: ${err.info ?? ''}`, retry);
-        }
-        return json;
+        outcome = await this.attempt(url);
       } catch (e) {
-        lastErr = e;
-        const retryable = e instanceof CargoError ? e.retryable : true; // network errors are retryable
-        if (!retryable || attempt === this.deps.maxAttempts) break;
-        const backoff = Math.min(120000, 4000 * 2 ** (attempt - 1)) * (0.75 + this.deps.random() * 0.5);
-        this.deps.log(`  retry ${attempt}/${this.deps.maxAttempts - 1} after ${(e as Error).message}; waiting ${Math.round(backoff)} ms`);
-        await this.deps.sleep(backoff);
+        outcome = { ok: false, error: e }; // network errors are retryable
       }
+      if (outcome.ok) return outcome.json;
+      const e = outcome.error;
+      lastErr = e;
+      const retryable = e instanceof CargoError ? e.retryable : true;
+      if (!retryable || attempt === this.deps.maxAttempts) break;
+      const backoff = Math.min(120000, 4000 * 2 ** (attempt - 1)) * (0.75 + this.deps.random() * 0.5);
+      this.deps.log(`  retry ${attempt}/${this.deps.maxAttempts - 1} after ${(e as Error).message}; waiting ${Math.round(backoff)} ms`);
+      await this.deps.sleep(backoff);
     }
     throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
   }

@@ -1,19 +1,23 @@
-# Fearless Ledger: Workflow Story
+# Burn Plan: Workflow Story
 
-How AI tools built Fearless Ledger, and what each one did.
+How AI tools built Burn Plan, and what each one did.
 
 ## 1. Summary
 
-Fearless Ledger was built in two phases:
+Burn Plan was built in two phases:
 
 1. **Core build: an autonomous coding agent (Claude).** An agentic hackathon harness ran Claude unattended in a
    container from a written project spec. It wrote the repository scaffold, the Leaguepedia data pipeline, the core
    models, 92 tests, the React web app, CI and the docs. It also generated the committed dataset snapshot from the
    live Leaguepedia Cargo API.
-2. **Reserved tasks: JetBrains Junie.** Four well-scoped tasks were deliberately left unimplemented and written up
-   in [`JUNIE_TASKS.md`](../JUNIE_TASKS.md) with a prompt and acceptance checks each. Junie implemented all four. Each
-   change was reviewed against its acceptance checks before it was committed, and two went back to Junie with review
-   findings.
+2. **JetBrains phase: Junie and WebStorm.** Junie built six changes, including the official GRID data integration
+   and the Cloud9 Kia views, under project rules in [`.junie/AGENTS.md`](../.junie/AGENTS.md). WebStorm's inspection
+   engine reviewed the whole codebase (34 findings), and Junie triaged and fixed them. Every Junie change was reviewed
+   before it was committed, and two went back to Junie with findings.
+
+Evidence in the repo: every Junie prompt is in [`.junie/prompts/`](../.junie/prompts/), every Junie session
+transcript is in [`.junie/sessions/`](../.junie/sessions/), the shared WebStorm project and inspection profile are in
+[`.idea/`](../.idea/), and the inspection reports are in [`docs/webstorm-inspections/`](webstorm-inspections/).
 
 ## 2. What the autonomous coding agent built (phase 1)
 
@@ -43,11 +47,11 @@ Playwright suite, and test the acceptance checks directly.
 
 ### Task 2: Property-based tests for `hungarian.ts` and `rules.ts` · commit `fb24f6f`
 - **Junie changed:** added `fast-check`; `hungarian.property.test.ts` (injective, never uses `-Infinity` cells,
-  total equals the chosen cells, equals a brute-force optimum up to 6×6, transpose invariant) and
+  total equals the chosen cells, matches the brute-force optimum for matrices up to 6 by 6, unchanged by transposing) and
   `rules.property.test.ts` (none is empty, hard ⊇ soft, final-game reset, monotone burns, `availableFor`), each with
   200 runs and seed 42.
 - **Review found a real problem: the tests could not fail.** The plan was to disable the final-game-reset line in
-  `burnedFor` and confirm a property fails. The existing hand-written test failed, but all property tests stayed green.
+  `burnedFor` and confirm a property fails. The existing handwritten test failed, but all property tests stayed green.
   The cause: fast-check **v5** returns a Promise from `fc.assert`, and the tests never awaited it, so failures were
   never reported.
 - **Sent back to Junie** with the finding and the reproduction. Junie made every property async and awaited
@@ -72,19 +76,50 @@ Playwright suite, and test the acceptance checks directly.
   reopen it in a fresh browser context and check the score and all 10 burned champions; and an invalid payload shows
   the notice, keeps the saved series and can be dismissed. Final state: 113 unit tests and 8/8 Playwright tests pass.
 
+### Task 5: Official GRID data and Cloud9 Kia views · prompt [`.junie/prompts/task-5.md`](../.junie/prompts/task-5.md)
+- **Context given:** the official hackathon GRID repository checked out outside the project (`STL_DATA_DIR`), its
+  `AGENTS.md`, and rule 2 of `.junie/AGENTS.md`: the data is licensed for the hackathon only, so ship aggregates only.
+- **Junie built:** `scripts/grid-lib.ts` (envelope parsing, a streaming `DraftCollector` that de-duplicates replayed
+  feed events, aggregation and a cross-check) and `scripts/grid-aggregate.ts` (`npm run grid`), which streams all
+  743 League of Legends series with Node's built-in zstd and writes `data/grid-aggregates.json`. In the app: a
+  "blind-pick rate" line in every plan cell (how often a champion is picked in the first rotation, with a small-sample
+  flag), a "Prep vs Cloud9 Kia" quick start, Cloud9 Kia and opponent ban targets and first-rotation priorities on the
+  Scouting page, and a "Verified against GRID" block on the Model Card. 22 unit tests on a labelled synthetic fixture
+  and a Playwright test for the Cloud9 Kia flow.
+- **Finding:** the cross-check matched 1,575 games present in both sources and compared 15,519 player
+  picks; 15,511 agree (99.95%). So the free Leaguepedia data the model trains on agrees with the official feed.
+- **Review:** checked that no raw GRID file or per-game row is in the working tree or in the aggregate file (no game
+  IDs, player names or UUIDs), and read the draft-order logic. Accepted.
+
+### Task 6: WebStorm inspections, triaged by Junie · prompt [`.junie/prompts/task-6.md`](../.junie/prompts/task-6.md)
+- **WebStorm 2026.3.2** ran its full inspection engine headless (`inspect.sh`) against the shared profile in
+  `.idea/inspectionProfiles/Project_Default.xml`: **34 findings** ([`before.txt`](webstorm-inspections/before.txt)),
+  including six unused exports, a duplicated grouping loop, throw-inside-try retries in the Leaguepedia client, and
+  vulnerable `vite` 5 and `vitest` 2.
+- **Junie triaged every finding** ([`triage.md`](webstorm-inspections/triage.md)): 22 fixed, the rest suppressed one
+  by one with a stated reason. It pulled the duplicate into a tested `src/core/group.ts`, rewrote the retry loop
+  without changing its backoff (its tests still pass), and upgraded to `vite` 7 and `vitest` 4.
+- **Review:** a clean `npm ci` failed on a peer-dependency conflict left by the upgrade, so `.npmrc` now sets
+  `legacy-peer-deps`. A second inspection run showed some inline suppressions were ignored, so the logo link became a
+  router `Link` (a real fix rather than a suppression). The re-run leaves **5 findings**, all GitHub Actions inputs that
+  WebStorm cannot resolve offline ([`after.txt`](webstorm-inspections/after.txt)). Final state: 148 unit tests and 9/9
+  Playwright tests pass.
+
 ## 4. JetBrains tools used
 
 | Tool | Used for |
 |---|---|
-| Junie (CLI) | All four tasks in `JUNIE_TASKS.md`, plus the two review follow-ups |
-| WebStorm / IntelliJ IDEA | Not used to run the Junie tasks. Shared run configurations (`.run/`) are committed for anyone opening the project in a JetBrains IDE. |
-| AI Assistant | Not used |
+| Junie (CLI v26.9.7) | Six tasks plus two review follow-ups, under `.junie/AGENTS.md`. Prompts and transcripts are committed in `.junie/`. |
+| WebStorm 2026.3.2 | The inspection engine run headless over the whole project with a shared, committed profile (`.idea/`); shared run configurations in `.run/`. |
+| JetBrains Air | Installed, not used for this project. |
 
 ## 5. Honest notes
 
 - The data pipeline, models, UI and the measured backtest were produced by the autonomous coding agent. The
   numbers come from `data/backtest.json`.
-- The original plan was to run Junie inside WebStorm. It was run from the Junie CLI instead, so there are no IDE
-  screenshots. The commit messages and this document are the record.
-- The lesson from task 2: a green test run doesn't prove the tests test anything. A one-line mutation found that
+- Junie ran from its CLI, not inside the WebStorm window, and WebStorm's inspections ran headless. The committed
+  prompts, transcripts, inspection reports and commit messages are the record.
+- The lesson from task 2: a green test run doesn't prove the tests check anything. A one-line mutation found that
   every new property test was vacuous.
+- The lesson from task 6: a second, different reviewer pays off. WebStorm's inspections found dead code and
+  vulnerable dependencies that neither the coding agent nor the test suite had flagged.

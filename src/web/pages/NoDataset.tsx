@@ -9,7 +9,7 @@ export function NoDataset({ reason, errors }: { reason: string; errors: Validati
         <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">Data required</p>
           <h1 className="mt-2 text-2xl font-bold text-slate-50">No real dataset loaded</h1>
-          <p className="mt-3 text-slate-300">Fearless Ledger only runs on real professional match data from Leaguepedia, and it never falls back to sample or synthetic data. <span className="text-slate-400">{reason}.</span></p>
+          <p className="mt-3 text-slate-300">Burn Plan only runs on real professional match data from Leaguepedia, and it never falls back to sample or synthetic data. <span className="text-slate-400">{reason}.</span></p>
           <h2 className="mt-6 text-sm font-semibold text-slate-200">Generate it (free, no API key, about 1.5 s per request)</h2>
           <pre className="mt-2 overflow-x-auto rounded-lg bg-slate-950 p-4 text-sm text-emerald-300 ring-1 ring-slate-800">{`npm run fetch && npm run normalize
 npm run backtest   # optional: Model Card accuracy numbers

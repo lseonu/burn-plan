@@ -223,14 +223,6 @@ export class FeatureEngine {
     return n;
   }
 
-  mainRole(player: number): Role | null {
-    const m = this.playerRoles.get(player);
-    if (!m) return null;
-    let best: Role | null = null, bc = -1;
-    for (const [r, c] of m) if (c > bc) { best = r; bc = c; }
-    return best;
-  }
-
   features(player: number, champ: number, role?: Role): PlayerChampFeatures {
     const p = this.params;
     const s = this.pairs.get(player)?.get(champ);

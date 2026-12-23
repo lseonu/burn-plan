@@ -5,7 +5,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: E
   static getDerivedStateFromError(error: Error) { return { error }; }
   componentDidCatch(error: Error, info: ErrorInfo) { console.error('UI error', error, info.componentStack); }
   reset = () => {
-    try { localStorage.removeItem('fearless-ledger:setup:v1'); localStorage.removeItem('fearless-ledger:ledger:v1'); } catch { /* ignore */ }
+    try { localStorage.removeItem('burn-plan:setup:v1'); localStorage.removeItem('burn-plan:ledger:v1'); } catch { /* ignore */ }
     this.setState({ error: null });
     location.hash = '#/';
   };

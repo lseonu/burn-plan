@@ -249,12 +249,6 @@ export function seriesHistory(d: Dataset, seriesId: number): { games: Dataset['g
   return { games, picksByGame };
 }
 
-export function isSeriesComplete(d: Dataset, seriesId: number, picksCount: Map<number, number>): boolean {
-  const games = d.games.filter((g) => g.seriesId === seriesId);
-  return games.length > 0 && games.every((g) => (picksCount.get(g.id) ?? 0) === 10)
-    && games.map((g) => g.gameNumber).sort((a, b) => a - b).every((n, i) => n === i + 1);
-}
-
 export function runReplay(d: Dataset, ctx: ModelContext, seriesId: number, w: ScoreWeights): ReplayResult {
   const s = d.series.find((x) => x.id === seriesId);
   if (!s) throw new Error(`Series ${seriesId} not found`);

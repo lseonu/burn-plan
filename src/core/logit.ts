@@ -8,6 +8,7 @@ import { burnedFor, type HistoryGame, type RuleVariant } from './rules';
 import { ROLES, type Dataset, type Role } from './schema';
 import type { FeatureEngine, PlayerChampFeatures } from './features';
 import { mulberry32 } from './rng';
+import { groupBy } from './group';
 
 export const FEATURE_NAMES = ['shrunkWR', 'comfort', 'meta', 'gamesLast60', 'rolePresence'] as const;
 export const D = FEATURE_NAMES.length; // logLik is unrolled for D = 5
@@ -41,10 +42,8 @@ export interface BuildObsOptions {
  */
 export function buildObservations(d: Dataset, engine: FeatureEngine, opts: BuildObsOptions): Observation[] {
   const seriesById = new Map(d.series.map((s) => [s.id, s]));
-  const picksByGame = new Map<number, Dataset['picks']>();
-  for (const p of d.picks) { const a = picksByGame.get(p.gameId) ?? []; a.push(p); picksByGame.set(p.gameId, a); }
-  const gamesBySeries = new Map<number, Dataset['games']>();
-  for (const g of d.games) { const a = gamesBySeries.get(g.seriesId) ?? []; a.push(g); gamesBySeries.set(g.seriesId, a); }
+  const picksByGame = groupBy(d.picks, (p) => p.gameId);
+  const gamesBySeries = groupBy(d.games, (g) => g.seriesId);
 
   let eligible = d.games.filter((g) => {
     if (g.date >= opts.cutoff) return false;
@@ -203,7 +202,7 @@ export function predictFromUtilities(utilities: ArrayLike<number>, available: Ar
   return out;
 }
 
-/** predict(player, available): probabilities over engine.champions for one player. */
+/** Probabilities over `engine.champions` for one player. */
 export function predict(model: LogitModel, engine: FeatureEngine, player: number, role: Role, available: ReadonlySet<number>): Float64Array {
   const u = engine.champions.map((c) => utility(model, role, rawFeatureVector(engine.features(player, c, role))));
   return predictFromUtilities(u, engine.champions.map((c) => available.has(c)));

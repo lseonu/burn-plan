@@ -2,6 +2,7 @@
 import { ROLES, type Dataset, type Role } from '../src/core/schema';
 import { buildContext, baselineRank, rankPicks, ruleForTournamentFn } from '../src/core/pipeline';
 import { burnedFor, type HistoryGame } from '../src/core/rules';
+import { groupBy } from '../src/core/group';
 
 export interface TopK { top1: number; top3: number; top5: number }
 export interface BacktestResult {
@@ -18,10 +19,8 @@ export interface BacktestResult {
 export function runBacktest(d: Dataset, cutoff: string, opts: { maxTrainGames?: number } = {}): BacktestResult {
   const ctx = buildContext(d, cutoff, { maxTrainGames: opts.maxTrainGames });
   const ruleFor = ruleForTournamentFn(d);
-  const picksByGame = new Map<number, Dataset['picks']>();
-  for (const p of d.picks) { const a = picksByGame.get(p.gameId) ?? []; a.push(p); picksByGame.set(p.gameId, a); }
-  const gamesBySeries = new Map<number, Dataset['games']>();
-  for (const g of d.games) { const a = gamesBySeries.get(g.seriesId) ?? []; a.push(g); gamesBySeries.set(g.seriesId, a); }
+  const picksByGame = groupBy(d.picks, (p) => p.gameId);
+  const gamesBySeries = groupBy(d.games, (g) => g.seriesId);
 
   const zero = (): { model: number[]; base: number[]; n: number } => ({ model: [0, 0, 0], base: [0, 0, 0], n: 0 });
   const acc = Object.fromEntries(ROLES.map((r) => [r, zero()])) as Record<Role, ReturnType<typeof zero>>;

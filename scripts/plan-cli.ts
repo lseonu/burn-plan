@@ -41,7 +41,7 @@ const name = new Map(d.champions.map((c) => [c.id, c.name]));
 const champName = (idx: number | undefined) => (idx === undefined ? '-' : name.get(ctx.engine.champions[idx]!) ?? '?');
 
 const pad = (s: string, n: number) => (s.length > n ? s.slice(0, n) : s + ' '.repeat(n - s.length));
-console.log(`Fearless Ledger plan — ${A.name} vs ${B.name}, Bo${bo}, ${mode} Fearless${process.argv.includes('--reset') ? ' + final-game reset' : ''}`);
+console.log(`Burn Plan plan — ${A.name} vs ${B.name}, Bo${bo}, ${mode} Fearless${process.argv.includes('--reset') ? ' + final-game reset' : ''}`);
 console.log(`Model as of ${asOf} (data before this date only; ${ctx.gamesBefore} games, logit trained on ${ctx.trainGames} Fearless games)`);
 console.log(`Elo ${res.elo[0].toFixed(0)} vs ${res.elo[1].toFixed(0)}  P(${A.name} wins a game)=${res.pWinA.toFixed(2)}  P(series)=${res.pSeriesWin[0].toFixed(2)}`);
 console.log(`Roster ${A.name}: ${ROLES.map((r) => `${r}=${res.teams[0].roster[r]?.name ?? '?'}`).join(' ')}`);

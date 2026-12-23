@@ -86,7 +86,7 @@ test('live ledger: record a game, burned champions, undo, persistence', async ({
 
 const GAME_ONE = ['Ambessa', 'Vi', 'Orianna', 'Ezreal', 'Nautilus', 'Rumble', 'Xin Zhao', 'Azir', 'Varus', 'Rell'];
 
-/** Fill both drafts of game 1 on the Live Ledger with GAME_ONE and record it for Team A. */
+/** Fill the two game 1 drafts on the Live Ledger with GAME_ONE and record the game for Team A. */
 const recordGameOne = async (page: Page) => {
   const roles = ['TOP', 'JUNGLE', 'MID', 'BOT', 'SUPPORT'];
   for (let i = 0; i < 10; i++) {
@@ -166,4 +166,26 @@ test('scouting sheet shows 5 player tables', async ({ page }) => {
   await expect(page.getByTestId('scout-table')).toHaveCount(5, { timeout: 60_000 });
   await expect(page.getByTestId('depth')).toHaveCount(5);
   await shot(page, '06-scouting');
+});
+
+test('prep vs Cloud9 Kia quick start shows the GRID blind-pick rate', async ({ page }) => {
+  await page.getByTestId('quick-start-c9').click();
+  await expect(page.getByTestId('plan-cell')).toHaveCount(25, { timeout: 60_000 });
+  // The first champion with GRID picks: most are in the aggregates, but not all.
+  const cells = page.getByTestId('plan-cell');
+  let found = false;
+  for (let i = 0; i < 25 && !found; i++) {
+    await cells.nth(i).click();
+    found = await page.getByTestId('cell-grid').isVisible();
+  }
+  expect(found).toBe(true);
+  await expect(page.getByTestId('cell-grid')).toContainText(/Blind-pick rate \(GRID\): \d+% of \d+ picks?/);
+  await shot(page, '07-grid-blind-pick');
+  // Cloud9 Kia's GRID tendencies and the cross-check are reported too.
+  await page.getByRole('link', { name: 'Scouting' }).click();
+  await expect(page.getByTestId('grid-c9')).toContainText('Ban targets');
+  await expect(page.getByTestId('grid-c9')).toContainText('First-rotation priorities');
+  await shot(page, '08-grid-scouting');
+  await page.getByRole('link', { name: 'Model Card' }).click();
+  await expect(page.getByTestId('grid-verify')).toContainText('Player picks that agree');
 });
