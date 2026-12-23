@@ -84,6 +84,62 @@ test('live ledger: record a game, burned champions, undo, persistence', async ({
   await expect(page.getByTestId('score-text')).toContainText('0–0');
 });
 
+const GAME_ONE = ['Ambessa', 'Vi', 'Orianna', 'Ezreal', 'Nautilus', 'Rumble', 'Xin Zhao', 'Azir', 'Varus', 'Rell'];
+
+/** Fill both drafts of game 1 on the Live Ledger with GAME_ONE and record it for Team A. */
+const recordGameOne = async (page: Page) => {
+  const roles = ['TOP', 'JUNGLE', 'MID', 'BOT', 'SUPPORT'];
+  for (let i = 0; i < 10; i++) {
+    const all = page.locator(`input[aria-label$="${roles[i % 5]} pick"]`);
+    const target = i < 5 ? all.first() : all.last();
+    await target.click();
+    await target.fill(GAME_ONE[i]!);
+    await target.press('Enter');
+  }
+  await page.getByTestId('winner-0').check();
+  await page.getByTestId('record-game').click();
+  await expect(page.getByTestId('score-text')).toContainText('1–0');
+};
+
+test('share link: copy and restore the series in a fresh browser context', async ({ page, context, browser }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByTestId('quick-start').click();
+  await expect(page.getByTestId('plan-cell')).toHaveCount(25, { timeout: 60_000 });
+  await page.getByRole('link', { name: 'Live Ledger' }).click();
+  await recordGameOne(page);
+  const teams = await page.getByTestId('score').locator('div.truncate').allTextContents();
+
+  await page.getByTestId('copy-link').click();
+  await expect(page.getByTestId('copy-link-status')).toContainText('Link copied');
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  expect(url).toContain('#/ledger?s=');
+
+  const fresh = await browser.newContext();
+  const shared = await fresh.newPage();
+  await shared.goto(url);
+  await expect(shared.getByTestId('score-text')).toContainText('1–0', { timeout: 60_000 });
+  expect(await shared.getByTestId('score').locator('div.truncate').allTextContents()).toEqual(teams);
+  for (const c of GAME_ONE) await expect(shared.getByTestId('burned-tray')).toContainText(c);
+  await expect(shared.getByTestId('share-invalid')).toHaveCount(0);
+  await fresh.close();
+});
+
+test('share link: an invalid payload shows a dismissible notice and keeps the saved series', async ({ page }) => {
+  await page.getByTestId('quick-start').click();
+  await expect(page.getByTestId('plan-cell')).toHaveCount(25, { timeout: 60_000 });
+  await page.getByRole('link', { name: 'Live Ledger' }).click();
+  await recordGameOne(page);
+
+  await page.goto('./#/ledger?s=not-a-valid-payload');
+  await page.reload();
+  await expect(page.getByTestId('share-invalid')).toContainText('invalid or out of date');
+  // falls back to the saved local series
+  await expect(page.getByTestId('score-text')).toContainText('1–0');
+  await expect(page.getByTestId('burned-tray')).toContainText('Ambessa');
+  await page.getByTestId('share-invalid-dismiss').click();
+  await expect(page.getByTestId('share-invalid')).toHaveCount(0);
+});
+
 test('model card shows backtest numbers and rule table', async ({ page }) => {
   await page.getByRole('link', { name: 'Model Card' }).click();
   await expect(page.getByTestId('MID-top5-model')).toContainText('%');

@@ -12,16 +12,18 @@ import { ErosionChart } from '../components/ErosionChart';
 import { Card, ChampionIcon, Chip, ErrorPanel, Skeleton, btnGhost, btnPrimary } from '../components/ui';
 import { PlanSkeleton, PlanSummary, usePlanParams } from './Plan';
 import { latestLineup } from '../lib';
+import { encodeState } from '../share';
 
 type Draft = { picks: Record<string, number | null>; bans: Record<string, number | null>; winner: 0 | 1 | null };
 const emptyDraft = (): Draft => ({ picks: {}, bans: {}, winner: null });
 const pk = (side: number, role: Role) => `${side}:${role}`;
 
 export function LedgerPage() {
-  const { data, setup, ledger, setLedger, resetLedger } = useApp();
+  const { data, setup, ledger, setLedger, resetLedger, shareInvalid, dismissShareInvalid } = useApp();
   const d = data.dataset;
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [errors, setErrors] = useState<LedgerError[]>([]);
+  const [copied, setCopied] = useState<'ok' | 'fail' | null>(null);
   const params = usePlanParams(true);
   const { result, ms, fitMs, error, loading, retry } = useCompute<PlanResult>(params);
   const champs = useMemo(() => [...d.champions].sort((a, b) => a.name.localeCompare(b.name)), [d]);
@@ -53,9 +55,22 @@ export function LedgerPage() {
   const burnedList = ledger.games.flatMap((g) => g.picks.map((p) => ({ ...p, game: g.gameNumber })));
   const winner = seriesWinner(ledger);
 
+  const copyLink = async () => {
+    const s = encodeState({ teamA: setup.teamA, teamB: setup.teamB, bestOf: setup.bestOf, rule: setup.rule, seed: setup.seed, games: ledger.games });
+    const url = `${location.origin}${location.pathname}#/ledger?s=${s}`;
+    try { await navigator.clipboard.writeText(url); setCopied('ok'); } catch { setCopied('fail'); }
+    setTimeout(() => setCopied(null), 3000);
+  };
+
   return (
     <Page title="Live Ledger" subtitle={`Bo${setup.bestOf} · ${setup.rule.mode} Fearless${setup.rule.finalGameReset ? ' + final-game reset' : ''}. Record each game as it is played; the simulation and plan rerun from the current score and burned champions. Saved in this browser.`}
-      actions={<div className="flex gap-2"><button className={btnGhost} disabled={!ledger.games.length} onClick={() => { setLedger(undo(ledger)); setErrors([]); }} data-testid="undo">↶ Undo last game</button><button className={btnGhost} disabled={!ledger.games.length} onClick={() => { if (confirm('Clear all recorded games for this series?')) resetLedger(); }}>Reset series</button></div>}>
+      actions={<div className="flex gap-2"><button className={btnGhost} onClick={copyLink} data-testid="copy-link" title="Copy a shareable link to this series">🔗 Copy link</button><button className={btnGhost} disabled={!ledger.games.length} onClick={() => { setLedger(undo(ledger)); setErrors([]); }} data-testid="undo">↶ Undo last game</button><button className={btnGhost} disabled={!ledger.games.length} onClick={() => { if (confirm('Clear all recorded games for this series?')) resetLedger(); }}>Reset series</button></div>}>
+      {shareInvalid && (
+        <div className="flex items-start gap-3 rounded-lg bg-orange-500/10 p-3 text-sm text-orange-200 ring-1 ring-orange-400/40" role="status" data-testid="share-invalid">
+          <span className="flex-1">⚠ This shared link is invalid or out of date; showing your saved series instead.</span>
+          <button className={btnGhost} onClick={dismissShareInvalid} data-testid="share-invalid-dismiss" aria-label="Dismiss shared link notice">Dismiss</button>
+        </div>
+      )}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_1fr]">
         <Card title="Score">
           <div className="flex items-center justify-between text-center" data-testid="score">
@@ -64,6 +79,7 @@ export function LedgerPage() {
             <div className="flex-1"><div className="truncate text-sm font-semibold text-teamB">{teamName(1)}</div><div className="text-4xl font-bold tabular-nums text-slate-50">{ledger.score[1]}</div></div>
           </div>
           <p className="mt-3 text-center text-xs text-slate-400" data-testid="score-text">{ledger.score[0]}–{ledger.score[1]} · {decided ? 'series over' : `next: Game ${gameNo}`}</p>
+          <p className="mt-1 text-center text-xs text-slate-400" aria-live="polite" data-testid="copy-link-status">{copied === 'ok' ? 'Link copied to clipboard' : copied === 'fail' ? 'Could not copy — copy the address bar instead' : ''}</p>
           {decided && winner !== null && <p className="mt-3 rounded-lg bg-emerald-500/10 p-2 text-center text-sm text-emerald-200 ring-1 ring-emerald-500/40" data-testid="series-over">Series over — {teamName(winner)} wins {ledger.score[winner]}–{ledger.score[1 - winner]}</p>}
           {result && result.warnings.length > 0 && (
             <ul className="mt-4 space-y-1" data-testid="warnings">
