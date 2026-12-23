@@ -70,8 +70,8 @@ test('live ledger: record a game, burned champions, undo, persistence', async ({
   const top = page.locator('input[aria-label$="TOP pick"]').last();
   await top.click();
   await top.fill('Ambessa');
-  const opt = page.locator('button[data-burned=true]', { hasText: 'Ambessa' });
-  await expect(opt).toBeDisabled();
+  const opt = page.locator('li[role=option][data-burned=true]', { hasText: 'Ambessa' });
+  await expect(opt).toHaveAttribute('aria-disabled', 'true');
   await expect(opt.locator('span.line-through')).toHaveCount(1);
   await top.press('Enter');
   await expect(page.getByTestId('picker-error').first()).toContainText('burned');

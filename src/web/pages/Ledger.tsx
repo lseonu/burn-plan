@@ -39,6 +39,7 @@ export function LedgerPage() {
 
   const inGame = new Set<number>([...Object.values(draft.picks), ...Object.values(draft.bans)].filter((x): x is number => x !== null && x !== undefined));
   const errFor = (side: 0 | 1, role: Role) => errors.find((e) => e.side === side && e.role === role)?.message;
+  const errorText = (e: LedgerError) => `${e.side !== undefined ? `${teamName(e.side)} ` : ''}${e.message}${e.championId ? ` (${byId.get(e.championId)?.name})` : ''}`;
 
   const submit = () => {
     const picks: LedgerPick[] = [];
@@ -87,7 +88,7 @@ export function LedgerPage() {
         <Card title={`Record Game ${gameNo}`} subtitle="Type to search; Enter selects the first available match. Burned champions are struck through and cannot be selected.">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {([0, 1] as const).map((side) => (
-              <div key={side} className="space-y-2">
+              <div key={side} className="space-y-2" role="group" aria-label={`${teamName(side)} draft`}>
                 <h3 className={`text-sm font-semibold ${side === 0 ? 'text-teamA' : 'text-teamB'}`}>{teamName(side)}</h3>
                 {ROLES.map((role) => (
                   <div key={role} className="grid grid-cols-[110px_1fr] items-start gap-2">
@@ -120,11 +121,13 @@ export function LedgerPage() {
             <button className={`${btnPrimary} ml-auto`} onClick={submit} data-testid="record-game">Record game {gameNo}</button>
             <button className={btnGhost} onClick={() => { setDraft(emptyDraft()); setErrors([]); }}>Clear</button>
           </div>
-          {errors.length > 0 && (
-            <ul className="mt-3 space-y-1 text-sm text-red-300" data-testid="ledger-errors">
-              {errors.map((e, i) => <li key={i}>✕ {e.side !== undefined ? `${teamName(e.side)} ` : ''}{e.message}{e.championId ? ` (${byId.get(e.championId)?.name})` : ''}</li>)}
-            </ul>
-          )}
+          <div aria-live="polite" aria-atomic="true" data-testid="ledger-live">
+            {errors.length > 0 && (
+              <ul className="mt-3 space-y-1 text-sm text-red-300" data-testid="ledger-errors" aria-label={`Game ${gameNo} cannot be recorded: ${errors.length} ${errors.length === 1 ? 'problem' : 'problems'}`}>
+                {errors.map((e, i) => <li key={i}>✕ {errorText(e)}</li>)}
+              </ul>
+            )}
+          </div>
         </Card>
       )}
 
