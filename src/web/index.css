@@ -5,3 +5,26 @@
 html { color-scheme: dark; }
 body { @apply bg-slate-950 text-slate-200 antialiased; font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
 .tabular-nums { font-variant-numeric: tabular-nums; }
+
+@media print {
+  @page { margin: 1.5cm; }
+
+  html { color-scheme: light; }
+  body { background: #fff !important; color: #000 !important; }
+  #root > div > header,
+  #root > div > footer,
+  #root nav,
+  button { display: none !important; }
+  main,
+  main * {
+    background-color: #fff !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+    color: #000 !important;
+  }
+  main { max-width: none !important; padding: 0 !important; }
+  main [class*="overflow-auto"],
+  main [class*="max-h-"] { max-height: none !important; overflow: visible !important; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border-color: #666 !important; }
+}

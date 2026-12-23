@@ -7,6 +7,9 @@ import { Page } from '../components/Layout';
 import { TeamSelect } from '../components/TeamSelect';
 import { Card, ChampionIcon, Chip, ErrorPanel, Skeleton, inputCls } from '../components/ui';
 import { detectedRuleFor, fmtDate, pct, teamSummaries } from '../lib';
+import { toCsv } from '../csv';
+
+const SCOUTING_COLUMNS = ['role', 'player', 'champion', 'games', 'wins', 'shrunk_wr', 'last_played', 'score', 'above_threshold'];
 
 export function ScoutingPage() {
   const { data, setup } = useApp();
@@ -28,7 +31,33 @@ export function ScoutingPage() {
   const r = result && result.team.teamId === teamId ? result : null;
 
   return (
-    <Page title="Scouting Sheet" subtitle="Each player's champion pool as of a date, with a Fearless pool-depth score.">
+    <Page title="Scouting Sheet" subtitle="Each player's champion pool as of a date, with a Fearless pool-depth score."
+      actions={r && <div className="flex gap-2">
+        <button type="button" className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800" onClick={() => {
+          const rows = r.players.flatMap((p) => p.champions.map((c) => ({
+            role: p.role,
+            player: p.player,
+            champion: byId.get(c.championId)?.name ?? null,
+            games: c.games,
+            wins: c.wins,
+            shrunk_wr: c.shrunkWR,
+            last_played: c.lastPlayed,
+            score: c.score,
+            above_threshold: c.score >= r.threshold ? 'true' : 'false',
+          })));
+          const blob = new Blob([toCsv(rows, SCOUTING_COLUMNS)], { type: 'text/csv;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          const team = r.team.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'team';
+          link.href = url;
+          link.download = `scouting-${team}-${r.asOf}.csv`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 0);
+        }}>Download CSV</button>
+        <button type="button" className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800" onClick={() => window.print()}>Print</button>
+      </div>}>
       <Card>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_200px]">
           <TeamSelect teams={teams} value={teamId} onChange={setTeamId} label="Team" side={1} />
