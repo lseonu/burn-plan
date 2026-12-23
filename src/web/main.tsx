@@ -36,7 +36,7 @@ function App() {
   }
   if (state.status === 'missing') return <NoDataset reason={state.reason} errors={state.errors} />;
   return (
-    <AppProvider data={{ dataset: state.dataset, backtest: state.backtest, ddragonVersion: state.ddragonVersion }}>
+    <AppProvider data={{ dataset: state.dataset, backtest: state.backtest, grid: state.grid, ddragonVersion: state.ddragonVersion }}>
       <HashRouter>
         <div className="flex min-h-screen flex-col">
           <Header />
@@ -53,7 +53,7 @@ function App() {
               </Routes>
             </ErrorBoundary>
           </div>
-          <Footer attribution={state.dataset.meta.attribution} />
+          <Footer attribution={state.dataset.meta.attribution} gridNote={state.grid?.meta.license} />
         </div>
       </HashRouter>
     </AppProvider>

@@ -7,6 +7,8 @@ import { Page } from '../components/Layout';
 import { TeamSelect } from '../components/TeamSelect';
 import { Card, ChampionIcon, Chip, ErrorPanel, Skeleton, inputCls } from '../components/ui';
 import { detectedRuleFor, fmtDate, pct, teamSummaries } from '../lib';
+import { cloud9Matchup, gridTeam } from '../grid';
+import { GridTeamCard } from '../components/GridTeamCard';
 import { toCsv } from '../csv';
 
 const SCOUTING_COLUMNS = ['role', 'player', 'champion', 'games', 'wins', 'shrunk_wr', 'last_played', 'score', 'above_threshold'];
@@ -29,6 +31,10 @@ export function ScoutingPage() {
   }, [teamId, opponent, asOf, d, setup.weights, setup.model]);
   const { result, error, loading, retry } = useCompute<ScoutResult>(params, 100);
   const r = result && result.team.teamId === teamId ? result : null;
+  const c9 = useMemo(() => cloud9Matchup(d), [d]);
+  const c9Grid = useMemo(() => gridTeam(data.grid, 'Cloud9'), [data.grid]);
+  const c9OpponentName = c9 ? d.teams.find((t) => t.id === c9.opponent)?.name ?? '' : '';
+  const c9OpponentGrid = useMemo(() => (c9OpponentName ? gridTeam(data.grid, c9OpponentName) : null), [data.grid, c9OpponentName]);
 
   return (
     <Page title="Scouting Sheet" subtitle="Each player's champion pool as of a date, with a Fearless pool-depth score."
@@ -64,6 +70,18 @@ export function ScoutingPage() {
           <label className="text-xs font-medium uppercase tracking-wide text-slate-400">As-of date<input type="date" className={`${inputCls} mt-1`} value={asOf} onChange={(e) => e.target.value && setAsOf(e.target.value)} /></label>
         </div>
       </Card>
+      {c9Grid && (
+        <section className="space-y-4" data-testid="grid-c9">
+          <div className="flex flex-wrap items-baseline gap-3">
+            <h2 className="text-lg font-semibold text-slate-100">Cloud9 Kia</h2>
+            <span className="text-sm text-slate-400">Draft tendencies from official GRID esports data ({data.grid?.meta.gamesProcessed.toLocaleString()} games across {data.grid?.meta.seriesProcessed.toLocaleString()} series), aggregated locally; no raw GRID data is stored in this app.</span>
+          </div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <GridTeamCard team={c9Grid} label="the team to prep against" />
+            {c9OpponentGrid && <GridTeamCard team={c9OpponentGrid} label={`most frequent recent opponent (${c9?.meetings} series)`} />}
+          </div>
+        </section>
+      )}
       {error && <ErrorPanel message={error} onRetry={retry} />}
       {!r && !error && teamId !== null && <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-56" />)}</div>}
       {r && (

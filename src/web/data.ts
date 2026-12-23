@@ -9,10 +9,35 @@ export interface BacktestFile {
   datasetHash: string; generatedAt: string; method: string;
 }
 
+/**
+ * data/grid-aggregates.json: aggregates derived from the official GRID
+ * hackathon data (`npm run grid`). Optional - the app works without it.
+ */
+export interface GridChampion {
+  champion: string; name: string; gamesPicked: number;
+  picksFirstRotation: number; picksSecondRotation: number;
+  bansPhase1: number; bansPhase2: number; bans: number; blindPickRate: number | null;
+}
+export interface GridChampionCount { champion: string; name: string; count: number }
+export interface GridTeam {
+  team: string; series: number; games: number;
+  banTargets: GridChampionCount[]; firstRotationPicks: GridChampionCount[];
+}
+export interface GridCrossCheck {
+  gamesCompared: number; picksCompared: number; picksAgreed: number; mismatches: number;
+  agreement: number | null; gridGames: number; datasetGames: number; unmatchedGridGames: number; method: string;
+}
+export interface GridAggregatesFile {
+  meta: { source: string; generatedAt: string; seriesProcessed: number; gamesProcessed: number; seriesSkipped: number; license: string };
+  champions: GridChampion[];
+  teams: GridTeam[];
+  crossCheck: GridCrossCheck;
+}
+
 export type LoadState =
   | { status: 'loading' }
   | { status: 'missing'; reason: string; errors: ValidationError[] }
-  | { status: 'ready'; dataset: Dataset; raw: RawDataset; backtest: BacktestFile | null; ddragonVersion: string };
+  | { status: 'ready'; dataset: Dataset; raw: RawDataset; backtest: BacktestFile | null; grid: GridAggregatesFile | null; ddragonVersion: string };
 
 const base = import.meta.env.BASE_URL;
 
@@ -38,5 +63,10 @@ export async function loadData(): Promise<LoadState> {
     const b = await fetch(`${base}data/backtest.json`, { cache: 'no-cache' });
     if (b.ok && (b.headers.get('content-type') ?? '').includes('json')) backtest = (await b.json()) as BacktestFile;
   } catch { backtest = null; }
-  return { status: 'ready', dataset: v.dataset, raw: json as RawDataset, backtest, ddragonVersion: v.dataset.meta.ddragonVersion ?? '16.24.1' };
+  let grid: GridAggregatesFile | null = null;
+  try {
+    const g = await fetch(`${base}data/grid-aggregates.json`, { cache: 'no-cache' });
+    if (g.ok && (g.headers.get('content-type') ?? '').includes('json')) grid = (await g.json()) as GridAggregatesFile;
+  } catch { grid = null; }
+  return { status: 'ready', dataset: v.dataset, raw: json as RawDataset, backtest, grid, ddragonVersion: v.dataset.meta.ddragonVersion ?? '16.24.1' };
 }

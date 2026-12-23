@@ -1,0 +1,2842 @@
+{
+ "meta": {
+  "source": "GRID official hackathon data",
+  "generatedAt": "2026-12-23T20:40:27.844Z",
+  "seriesProcessed": 743,
+  "gamesProcessed": 1779,
+  "seriesSkipped": 2,
+  "license": "Aggregated from official GRID esports data provided for the Sky's The Limit 2026 Cloud9 x JetBrains hackathon. The underlying data is proprietary and licensed for the hackathon only: no raw GRID file, per-game row or player row is stored in this repository, only the counts below."
+ },
+ "champions": [
+  {
+   "champion": "XinZhao",
+   "name": "XinZhao",
+   "gamesPicked": 503,
+   "picksFirstRotation": 436,
+   "picksSecondRotation": 67,
+   "bansPhase1": 108,
+   "bansPhase2": 81,
+   "bans": 189,
+   "blindPickRate": 0.8667992047713717
+  },
+  {
+   "champion": "Rumble",
+   "name": "Rumble",
+   "gamesPicked": 484,
+   "picksFirstRotation": 419,
+   "picksSecondRotation": 65,
+   "bansPhase1": 443,
+   "bansPhase2": 68,
+   "bans": 511,
+   "blindPickRate": 0.8657024793388429
+  },
+  {
+   "champion": "Ezreal",
+   "name": "Ezreal",
+   "gamesPicked": 425,
+   "picksFirstRotation": 279,
+   "picksSecondRotation": 146,
+   "bansPhase1": 85,
+   "bansPhase2": 192,
+   "bans": 277,
+   "blindPickRate": 0.6564705882352941
+  },
+  {
+   "champion": "Corki",
+   "name": "Corki",
+   "gamesPicked": 419,
+   "picksFirstRotation": 262,
+   "picksSecondRotation": 157,
+   "bansPhase1": 48,
+   "bansPhase2": 80,
+   "bans": 128,
+   "blindPickRate": 0.6252983293556086
+  },
+  {
+   "champion": "Azir",
+   "name": "Azir",
+   "gamesPicked": 409,
+   "picksFirstRotation": 370,
+   "picksSecondRotation": 39,
+   "bansPhase1": 581,
+   "bansPhase2": 63,
+   "bans": 644,
+   "blindPickRate": 0.9046454767726161
+  },
+  {
+   "champion": "Alistar",
+   "name": "Alistar",
+   "gamesPicked": 397,
+   "picksFirstRotation": 98,
+   "picksSecondRotation": 299,
+   "bansPhase1": 17,
+   "bansPhase2": 292,
+   "bans": 309,
+   "blindPickRate": 0.24685138539042822
+  },
+  {
+   "champion": "Rakan",
+   "name": "Rakan",
+   "gamesPicked": 390,
+   "picksFirstRotation": 101,
+   "picksSecondRotation": 289,
+   "bansPhase1": 15,
+   "bansPhase2": 264,
+   "bans": 279,
+   "blindPickRate": 0.258974358974359
+  },
+  {
+   "champion": "Rell",
+   "name": "Rell",
+   "gamesPicked": 389,
+   "picksFirstRotation": 79,
+   "picksSecondRotation": 310,
+   "bansPhase1": 9,
+   "bansPhase2": 105,
+   "bans": 114,
+   "blindPickRate": 0.20308483290488433
+  },
+  {
+   "champion": "Ambessa",
+   "name": "Ambessa",
+   "gamesPicked": 384,
+   "picksFirstRotation": 269,
+   "picksSecondRotation": 115,
+   "bansPhase1": 178,
+   "bansPhase2": 136,
+   "bans": 314,
+   "blindPickRate": 0.7005208333333334
+  },
+  {
+   "champion": "Taliyah",
+   "name": "Taliyah",
+   "gamesPicked": 382,
+   "picksFirstRotation": 324,
+   "picksSecondRotation": 58,
+   "bansPhase1": 314,
+   "bansPhase2": 84,
+   "bans": 398,
+   "blindPickRate": 0.8481675392670157
+  },
+  {
+   "champion": "Varus",
+   "name": "Varus",
+   "gamesPicked": 360,
+   "picksFirstRotation": 310,
+   "picksSecondRotation": 50,
+   "bansPhase1": 774,
+   "bansPhase2": 73,
+   "bans": 847,
+   "blindPickRate": 0.8611111111111112
+  },
+  {
+   "champion": "Vi",
+   "name": "Vi",
+   "gamesPicked": 359,
+   "picksFirstRotation": 332,
+   "picksSecondRotation": 27,
+   "bansPhase1": 666,
+   "bansPhase2": 50,
+   "bans": 716,
+   "blindPickRate": 0.924791086350975
+  },
+  {
+   "champion": "MonkeyKing",
+   "name": "MonkeyKing",
+   "gamesPicked": 344,
+   "picksFirstRotation": 273,
+   "picksSecondRotation": 71,
+   "bansPhase1": 120,
+   "bansPhase2": 74,
+   "bans": 194,
+   "blindPickRate": 0.7936046511627907
+  },
+  {
+   "champion": "Ryze",
+   "name": "Ryze",
+   "gamesPicked": 322,
+   "picksFirstRotation": 265,
+   "picksSecondRotation": 57,
+   "bansPhase1": 142,
+   "bansPhase2": 51,
+   "bans": 193,
+   "blindPickRate": 0.8229813664596274
+  },
+  {
+   "champion": "Nautilus",
+   "name": "Nautilus",
+   "gamesPicked": 317,
+   "picksFirstRotation": 106,
+   "picksSecondRotation": 211,
+   "bansPhase1": 149,
+   "bansPhase2": 253,
+   "bans": 402,
+   "blindPickRate": 0.334384858044164
+  },
+  {
+   "champion": "KSante",
+   "name": "KSante",
+   "gamesPicked": 312,
+   "picksFirstRotation": 172,
+   "picksSecondRotation": 140,
+   "bansPhase1": 109,
+   "bansPhase2": 53,
+   "bans": 162,
+   "blindPickRate": 0.5512820512820513
+  },
+  {
+   "champion": "Pantheon",
+   "name": "Pantheon",
+   "gamesPicked": 309,
+   "picksFirstRotation": 260,
+   "picksSecondRotation": 49,
+   "bansPhase1": 493,
+   "bansPhase2": 60,
+   "bans": 553,
+   "blindPickRate": 0.8414239482200647
+  },
+  {
+   "champion": "Sion",
+   "name": "Sion",
+   "gamesPicked": 304,
+   "picksFirstRotation": 171,
+   "picksSecondRotation": 133,
+   "bansPhase1": 96,
+   "bansPhase2": 89,
+   "bans": 185,
+   "blindPickRate": 0.5625
+  },
+  {
+   "champion": "Kaisa",
+   "name": "Kaisa",
+   "gamesPicked": 293,
+   "picksFirstRotation": 128,
+   "picksSecondRotation": 165,
+   "bansPhase1": 26,
+   "bansPhase2": 195,
+   "bans": 221,
+   "blindPickRate": 0.43686006825938567
+  },
+  {
+   "champion": "Aurora",
+   "name": "Aurora",
+   "gamesPicked": 290,
+   "picksFirstRotation": 191,
+   "picksSecondRotation": 99,
+   "bansPhase1": 196,
+   "bansPhase2": 85,
+   "bans": 281,
+   "blindPickRate": 0.6586206896551724
+  },
+  {
+   "champion": "Sejuani",
+   "name": "Sejuani",
+   "gamesPicked": 286,
+   "picksFirstRotation": 233,
+   "picksSecondRotation": 53,
+   "bansPhase1": 123,
+   "bansPhase2": 59,
+   "bans": 182,
+   "blindPickRate": 0.8146853146853147
+  },
+  {
+   "champion": "Jayce",
+   "name": "Jayce",
+   "gamesPicked": 283,
+   "picksFirstRotation": 212,
+   "picksSecondRotation": 71,
+   "bansPhase1": 353,
+   "bansPhase2": 88,
+   "bans": 441,
+   "blindPickRate": 0.7491166077738516
+  },
+  {
+   "champion": "Ahri",
+   "name": "Ahri",
+   "gamesPicked": 277,
+   "picksFirstRotation": 181,
+   "picksSecondRotation": 96,
+   "bansPhase1": 31,
+   "bansPhase2": 64,
+   "bans": 95,
+   "blindPickRate": 0.6534296028880866
+  },
+  {
+   "champion": "Neeko",
+   "name": "Neeko",
+   "gamesPicked": 277,
+   "picksFirstRotation": 151,
+   "picksSecondRotation": 126,
+   "bansPhase1": 175,
+   "bansPhase2": 194,
+   "bans": 369,
+   "blindPickRate": 0.5451263537906137
+  },
+  {
+   "champion": "Jhin",
+   "name": "Jhin",
+   "gamesPicked": 272,
+   "picksFirstRotation": 105,
+   "picksSecondRotation": 167,
+   "bansPhase1": 5,
+   "bansPhase2": 100,
+   "bans": 105,
+   "blindPickRate": 0.3860294117647059
+  },
+  {
+   "champion": "Viktor",
+   "name": "Viktor",
+   "gamesPicked": 269,
+   "picksFirstRotation": 171,
+   "picksSecondRotation": 98,
+   "bansPhase1": 70,
+   "bansPhase2": 81,
+   "bans": 151,
+   "blindPickRate": 0.6356877323420075
+  },
+  {
+   "champion": "Orianna",
+   "name": "Orianna",
+   "gamesPicked": 255,
+   "picksFirstRotation": 217,
+   "picksSecondRotation": 38,
+   "bansPhase1": 326,
+   "bansPhase2": 57,
+   "bans": 383,
+   "blindPickRate": 0.8509803921568627
+  },
+  {
+   "champion": "Renekton",
+   "name": "Renekton",
+   "gamesPicked": 239,
+   "picksFirstRotation": 128,
+   "picksSecondRotation": 111,
+   "bansPhase1": 54,
+   "bansPhase2": 142,
+   "bans": 196,
+   "blindPickRate": 0.5355648535564853
+  },
+  {
+   "champion": "Gwen",
+   "name": "Gwen",
+   "gamesPicked": 232,
+   "picksFirstRotation": 194,
+   "picksSecondRotation": 38,
+   "bansPhase1": 410,
+   "bansPhase2": 84,
+   "bans": 494,
+   "blindPickRate": 0.8362068965517241
+  },
+  {
+   "champion": "Leona",
+   "name": "Leona",
+   "gamesPicked": 231,
+   "picksFirstRotation": 69,
+   "picksSecondRotation": 162,
+   "bansPhase1": 2,
+   "bansPhase2": 84,
+   "bans": 86,
+   "blindPickRate": 0.2987012987012987
+  },
+  {
+   "champion": "Poppy",
+   "name": "Poppy",
+   "gamesPicked": 226,
+   "picksFirstRotation": 110,
+   "picksSecondRotation": 116,
+   "bansPhase1": 291,
+   "bansPhase2": 251,
+   "bans": 542,
+   "blindPickRate": 0.48672566371681414
+  },
+  {
+   "champion": "Braum",
+   "name": "Braum",
+   "gamesPicked": 225,
+   "picksFirstRotation": 56,
+   "picksSecondRotation": 169,
+   "bansPhase1": 13,
+   "bansPhase2": 197,
+   "bans": 210,
+   "blindPickRate": 0.24888888888888888
+  },
+  {
+   "champion": "Yone",
+   "name": "Yone",
+   "gamesPicked": 220,
+   "picksFirstRotation": 173,
+   "picksSecondRotation": 47,
+   "bansPhase1": 499,
+   "bansPhase2": 51,
+   "bans": 550,
+   "blindPickRate": 0.7863636363636364
+  },
+  {
+   "champion": "Skarner",
+   "name": "Skarner",
+   "gamesPicked": 219,
+   "picksFirstRotation": 165,
+   "picksSecondRotation": 54,
+   "bansPhase1": 272,
+   "bansPhase2": 53,
+   "bans": 325,
+   "blindPickRate": 0.7534246575342466
+  },
+  {
+   "champion": "JarvanIV",
+   "name": "JarvanIV",
+   "gamesPicked": 216,
+   "picksFirstRotation": 189,
+   "picksSecondRotation": 27,
+   "bansPhase1": 197,
+   "bansPhase2": 58,
+   "bans": 255,
+   "blindPickRate": 0.875
+  },
+  {
+   "champion": "Galio",
+   "name": "Galio",
+   "gamesPicked": 213,
+   "picksFirstRotation": 139,
+   "picksSecondRotation": 74,
+   "bansPhase1": 58,
+   "bansPhase2": 57,
+   "bans": 115,
+   "blindPickRate": 0.6525821596244131
+  },
+  {
+   "champion": "Gnar",
+   "name": "Gnar",
+   "gamesPicked": 212,
+   "picksFirstRotation": 76,
+   "picksSecondRotation": 136,
+   "bansPhase1": 16,
+   "bansPhase2": 139,
+   "bans": 155,
+   "blindPickRate": 0.3584905660377358
+  },
+  {
+   "champion": "Bard",
+   "name": "Bard",
+   "gamesPicked": 208,
+   "picksFirstRotation": 89,
+   "picksSecondRotation": 119,
+   "bansPhase1": 89,
+   "bansPhase2": 135,
+   "bans": 224,
+   "blindPickRate": 0.42788461538461536
+  },
+  {
+   "champion": "Lucian",
+   "name": "Lucian",
+   "gamesPicked": 206,
+   "picksFirstRotation": 105,
+   "picksSecondRotation": 101,
+   "bansPhase1": 87,
+   "bansPhase2": 119,
+   "bans": 206,
+   "blindPickRate": 0.5097087378640777
+  },
+  {
+   "champion": "MissFortune",
+   "name": "MissFortune",
+   "gamesPicked": 203,
+   "picksFirstRotation": 119,
+   "picksSecondRotation": 84,
+   "bansPhase1": 21,
+   "bansPhase2": 116,
+   "bans": 137,
+   "blindPickRate": 0.5862068965517241
+  },
+  {
+   "champion": "Ashe",
+   "name": "Ashe",
+   "gamesPicked": 194,
+   "picksFirstRotation": 138,
+   "picksSecondRotation": 56,
+   "bansPhase1": 80,
+   "bansPhase2": 85,
+   "bans": 165,
+   "blindPickRate": 0.711340206185567
+  },
+  {
+   "champion": "Xayah",
+   "name": "Xayah",
+   "gamesPicked": 185,
+   "picksFirstRotation": 68,
+   "picksSecondRotation": 117,
+   "bansPhase1": 12,
+   "bansPhase2": 144,
+   "bans": 156,
+   "blindPickRate": 0.3675675675675676
+  },
+  {
+   "champion": "Yunara",
+   "name": "Yunara",
+   "gamesPicked": 181,
+   "picksFirstRotation": 156,
+   "picksSecondRotation": 25,
+   "bansPhase1": 209,
+   "bansPhase2": 32,
+   "bans": 241,
+   "blindPickRate": 0.861878453038674
+  },
+  {
+   "champion": "Annie",
+   "name": "Annie",
+   "gamesPicked": 167,
+   "picksFirstRotation": 119,
+   "picksSecondRotation": 48,
+   "bansPhase1": 104,
+   "bansPhase2": 60,
+   "bans": 164,
+   "blindPickRate": 0.7125748502994012
+  },
+  {
+   "champion": "Maokai",
+   "name": "Maokai",
+   "gamesPicked": 163,
+   "picksFirstRotation": 128,
+   "picksSecondRotation": 35,
+   "bansPhase1": 181,
+   "bansPhase2": 31,
+   "bans": 212,
+   "blindPickRate": 0.7852760736196319
+  },
+  {
+   "champion": "Aatrox",
+   "name": "Aatrox",
+   "gamesPicked": 162,
+   "picksFirstRotation": 55,
+   "picksSecondRotation": 107,
+   "bansPhase1": 6,
+   "bansPhase2": 42,
+   "bans": 48,
+   "blindPickRate": 0.3395061728395062
+  },
+  {
+   "champion": "Jax",
+   "name": "Jax",
+   "gamesPicked": 162,
+   "picksFirstRotation": 84,
+   "picksSecondRotation": 78,
+   "bansPhase1": 63,
+   "bansPhase2": 104,
+   "bans": 167,
+   "blindPickRate": 0.5185185185185185
+  },
+  {
+   "champion": "Sivir",
+   "name": "Sivir",
+   "gamesPicked": 160,
+   "picksFirstRotation": 70,
+   "picksSecondRotation": 90,
+   "bansPhase1": 17,
+   "bansPhase2": 112,
+   "bans": 129,
+   "blindPickRate": 0.4375
+  },
+  {
+   "champion": "Trundle",
+   "name": "Trundle",
+   "gamesPicked": 156,
+   "picksFirstRotation": 130,
+   "picksSecondRotation": 26,
+   "bansPhase1": 121,
+   "bansPhase2": 49,
+   "bans": 170,
+   "blindPickRate": 0.8333333333333334
+  },
+  {
+   "champion": "Naafiri",
+   "name": "Naafiri",
+   "gamesPicked": 155,
+   "picksFirstRotation": 121,
+   "picksSecondRotation": 34,
+   "bansPhase1": 113,
+   "bansPhase2": 30,
+   "bans": 143,
+   "blindPickRate": 0.7806451612903226
+  },
+  {
+   "champion": "Nocturne",
+   "name": "Nocturne",
+   "gamesPicked": 154,
+   "picksFirstRotation": 116,
+   "picksSecondRotation": 38,
+   "bansPhase1": 211,
+   "bansPhase2": 108,
+   "bans": 319,
+   "blindPickRate": 0.7532467532467533
+  },
+  {
+   "champion": "Sylas",
+   "name": "Sylas",
+   "gamesPicked": 145,
+   "picksFirstRotation": 68,
+   "picksSecondRotation": 77,
+   "bansPhase1": 46,
+   "bansPhase2": 86,
+   "bans": 132,
+   "blindPickRate": 0.4689655172413793
+  },
+  {
+   "champion": "Lulu",
+   "name": "Lulu",
+   "gamesPicked": 141,
+   "picksFirstRotation": 88,
+   "picksSecondRotation": 53,
+   "bansPhase1": 31,
+   "bansPhase2": 79,
+   "bans": 110,
+   "blindPickRate": 0.624113475177305
+  },
+  {
+   "champion": "Karma",
+   "name": "Karma",
+   "gamesPicked": 139,
+   "picksFirstRotation": 72,
+   "picksSecondRotation": 67,
+   "bansPhase1": 120,
+   "bansPhase2": 93,
+   "bans": 213,
+   "blindPickRate": 0.5179856115107914
+  },
+  {
+   "champion": "Nami",
+   "name": "Nami",
+   "gamesPicked": 130,
+   "picksFirstRotation": 88,
+   "picksSecondRotation": 42,
+   "bansPhase1": 11,
+   "bansPhase2": 27,
+   "bans": 38,
+   "blindPickRate": 0.676923076923077
+  },
+  {
+   "champion": "Kalista",
+   "name": "Kalista",
+   "gamesPicked": 126,
+   "picksFirstRotation": 92,
+   "picksSecondRotation": 34,
+   "bansPhase1": 521,
+   "bansPhase2": 62,
+   "bans": 583,
+   "blindPickRate": 0.7301587301587301
+  },
+  {
+   "champion": "Renata",
+   "name": "Renata",
+   "gamesPicked": 123,
+   "picksFirstRotation": 53,
+   "picksSecondRotation": 70,
+   "bansPhase1": 13,
+   "bansPhase2": 83,
+   "bans": 96,
+   "blindPickRate": 0.43089430894308944
+  },
+  {
+   "champion": "Akali",
+   "name": "Akali",
+   "gamesPicked": 120,
+   "picksFirstRotation": 63,
+   "picksSecondRotation": 57,
+   "bansPhase1": 92,
+   "bansPhase2": 98,
+   "bans": 190,
+   "blindPickRate": 0.525
+  },
+  {
+   "champion": "Caitlyn",
+   "name": "Caitlyn",
+   "gamesPicked": 120,
+   "picksFirstRotation": 83,
+   "picksSecondRotation": 37,
+   "bansPhase1": 58,
+   "bansPhase2": 65,
+   "bans": 123,
+   "blindPickRate": 0.6916666666666667
+  },
+  {
+   "champion": "Ornn",
+   "name": "Ornn",
+   "gamesPicked": 103,
+   "picksFirstRotation": 49,
+   "picksSecondRotation": 54,
+   "bansPhase1": 20,
+   "bansPhase2": 51,
+   "bans": 71,
+   "blindPickRate": 0.47572815533980584
+  },
+  {
+   "champion": "Zeri",
+   "name": "Zeri",
+   "gamesPicked": 102,
+   "picksFirstRotation": 23,
+   "picksSecondRotation": 79,
+   "bansPhase1": 4,
+   "bansPhase2": 26,
+   "bans": 30,
+   "blindPickRate": 0.22549019607843138
+  },
+  {
+   "champion": "Yorick",
+   "name": "Yorick",
+   "gamesPicked": 100,
+   "picksFirstRotation": 45,
+   "picksSecondRotation": 55,
+   "bansPhase1": 34,
+   "bansPhase2": 50,
+   "bans": 84,
+   "blindPickRate": 0.45
+  },
+  {
+   "champion": "Seraphine",
+   "name": "Seraphine",
+   "gamesPicked": 95,
+   "picksFirstRotation": 76,
+   "picksSecondRotation": 19,
+   "bansPhase1": 49,
+   "bansPhase2": 17,
+   "bans": 66,
+   "blindPickRate": 0.8
+  },
+  {
+   "champion": "Senna",
+   "name": "Senna",
+   "gamesPicked": 93,
+   "picksFirstRotation": 48,
+   "picksSecondRotation": 45,
+   "bansPhase1": 14,
+   "bansPhase2": 62,
+   "bans": 76,
+   "blindPickRate": 0.5161290322580645
+  },
+  {
+   "champion": "Ziggs",
+   "name": "Ziggs",
+   "gamesPicked": 88,
+   "picksFirstRotation": 51,
+   "picksSecondRotation": 37,
+   "bansPhase1": 64,
+   "bansPhase2": 53,
+   "bans": 117,
+   "blindPickRate": 0.5795454545454546
+  },
+  {
+   "champion": "Cassiopeia",
+   "name": "Cassiopeia",
+   "gamesPicked": 81,
+   "picksFirstRotation": 46,
+   "picksSecondRotation": 35,
+   "bansPhase1": 108,
+   "bansPhase2": 29,
+   "bans": 137,
+   "blindPickRate": 0.5679012345679012
+  },
+  {
+   "champion": "Nidalee",
+   "name": "Nidalee",
+   "gamesPicked": 80,
+   "picksFirstRotation": 56,
+   "picksSecondRotation": 24,
+   "bansPhase1": 64,
+   "bansPhase2": 18,
+   "bans": 82,
+   "blindPickRate": 0.7
+  },
+  {
+   "champion": "LeeSin",
+   "name": "LeeSin",
+   "gamesPicked": 71,
+   "picksFirstRotation": 26,
+   "picksSecondRotation": 45,
+   "bansPhase1": 40,
+   "bansPhase2": 32,
+   "bans": 72,
+   "blindPickRate": 0.36619718309859156
+  },
+  {
+   "champion": "Aphelios",
+   "name": "Aphelios",
+   "gamesPicked": 70,
+   "picksFirstRotation": 27,
+   "picksSecondRotation": 43,
+   "bansPhase1": 10,
+   "bansPhase2": 18,
+   "bans": 28,
+   "blindPickRate": 0.38571428571428573
+  },
+  {
+   "champion": "Anivia",
+   "name": "Anivia",
+   "gamesPicked": 65,
+   "picksFirstRotation": 36,
+   "picksSecondRotation": 29,
+   "bansPhase1": 39,
+   "bansPhase2": 28,
+   "bans": 67,
+   "blindPickRate": 0.5538461538461539
+  },
+  {
+   "champion": "Camille",
+   "name": "Camille",
+   "gamesPicked": 64,
+   "picksFirstRotation": 19,
+   "picksSecondRotation": 45,
+   "bansPhase1": 5,
+   "bansPhase2": 35,
+   "bans": 40,
+   "blindPickRate": 0.296875
+  },
+  {
+   "champion": "Gragas",
+   "name": "Gragas",
+   "gamesPicked": 64,
+   "picksFirstRotation": 8,
+   "picksSecondRotation": 56,
+   "bansPhase1": 0,
+   "bansPhase2": 19,
+   "bans": 19,
+   "blindPickRate": 0.125
+  },
+  {
+   "champion": "Lillia",
+   "name": "Lillia",
+   "gamesPicked": 64,
+   "picksFirstRotation": 51,
+   "picksSecondRotation": 13,
+   "bansPhase1": 29,
+   "bansPhase2": 25,
+   "bans": 54,
+   "blindPickRate": 0.796875
+  },
+  {
+   "champion": "Hwei",
+   "name": "Hwei",
+   "gamesPicked": 59,
+   "picksFirstRotation": 17,
+   "picksSecondRotation": 42,
+   "bansPhase1": 3,
+   "bansPhase2": 24,
+   "bans": 27,
+   "blindPickRate": 0.288135593220339
+  },
+  {
+   "champion": "Jinx",
+   "name": "Jinx",
+   "gamesPicked": 58,
+   "picksFirstRotation": 22,
+   "picksSecondRotation": 36,
+   "bansPhase1": 1,
+   "bansPhase2": 25,
+   "bans": 26,
+   "blindPickRate": 0.3793103448275862
+  },
+  {
+   "champion": "Zyra",
+   "name": "Zyra",
+   "gamesPicked": 58,
+   "picksFirstRotation": 50,
+   "picksSecondRotation": 8,
+   "bansPhase1": 104,
+   "bansPhase2": 15,
+   "bans": 119,
+   "blindPickRate": 0.8620689655172413
+  },
+  {
+   "champion": "Milio",
+   "name": "Milio",
+   "gamesPicked": 57,
+   "picksFirstRotation": 47,
+   "picksSecondRotation": 10,
+   "bansPhase1": 12,
+   "bansPhase2": 2,
+   "bans": 14,
+   "blindPickRate": 0.8245614035087719
+  },
+  {
+   "champion": "Tristana",
+   "name": "Tristana",
+   "gamesPicked": 57,
+   "picksFirstRotation": 17,
+   "picksSecondRotation": 40,
+   "bansPhase1": 8,
+   "bansPhase2": 23,
+   "bans": 31,
+   "blindPickRate": 0.2982456140350877
+  },
+  {
+   "champion": "Viego",
+   "name": "Viego",
+   "gamesPicked": 57,
+   "picksFirstRotation": 20,
+   "picksSecondRotation": 37,
+   "bansPhase1": 3,
+   "bansPhase2": 15,
+   "bans": 18,
+   "blindPickRate": 0.3508771929824561
+  },
+  {
+   "champion": "Elise",
+   "name": "Elise",
+   "gamesPicked": 54,
+   "picksFirstRotation": 17,
+   "picksSecondRotation": 37,
+   "bansPhase1": 19,
+   "bansPhase2": 57,
+   "bans": 76,
+   "blindPickRate": 0.3148148148148148
+  },
+  {
+   "champion": "DrMundo",
+   "name": "DrMundo",
+   "gamesPicked": 50,
+   "picksFirstRotation": 25,
+   "picksSecondRotation": 25,
+   "bansPhase1": 37,
+   "bansPhase2": 22,
+   "bans": 59,
+   "blindPickRate": 0.5
+  },
+  {
+   "champion": "Smolder",
+   "name": "Smolder",
+   "gamesPicked": 47,
+   "picksFirstRotation": 12,
+   "picksSecondRotation": 35,
+   "bansPhase1": 8,
+   "bansPhase2": 20,
+   "bans": 28,
+   "blindPickRate": 0.2553191489361702
+  },
+  {
+   "champion": "Shen",
+   "name": "Shen",
+   "gamesPicked": 42,
+   "picksFirstRotation": 11,
+   "picksSecondRotation": 31,
+   "bansPhase1": 12,
+   "bansPhase2": 23,
+   "bans": 35,
+   "blindPickRate": 0.2619047619047619
+  },
+  {
+   "champion": "Syndra",
+   "name": "Syndra",
+   "gamesPicked": 42,
+   "picksFirstRotation": 18,
+   "picksSecondRotation": 24,
+   "bansPhase1": 4,
+   "bansPhase2": 26,
+   "bans": 30,
+   "blindPickRate": 0.42857142857142855
+  },
+  {
+   "champion": "TwistedFate",
+   "name": "TwistedFate",
+   "gamesPicked": 41,
+   "picksFirstRotation": 14,
+   "picksSecondRotation": 27,
+   "bansPhase1": 9,
+   "bansPhase2": 18,
+   "bans": 27,
+   "blindPickRate": 0.34146341463414637
+  },
+  {
+   "champion": "Chogath",
+   "name": "Chogath",
+   "gamesPicked": 38,
+   "picksFirstRotation": 12,
+   "picksSecondRotation": 26,
+   "bansPhase1": 1,
+   "bansPhase2": 10,
+   "bans": 11,
+   "blindPickRate": 0.3157894736842105
+  },
+  {
+   "champion": "Blitzcrank",
+   "name": "Blitzcrank",
+   "gamesPicked": 35,
+   "picksFirstRotation": 4,
+   "picksSecondRotation": 31,
+   "bansPhase1": 5,
+   "bansPhase2": 21,
+   "bans": 26,
+   "blindPickRate": 0.11428571428571428
+  },
+  {
+   "champion": "Ivern",
+   "name": "Ivern",
+   "gamesPicked": 35,
+   "picksFirstRotation": 21,
+   "picksSecondRotation": 14,
+   "bansPhase1": 42,
+   "bansPhase2": 17,
+   "bans": 59,
+   "blindPickRate": 0.6
+  },
+  {
+   "champion": "Zaahen",
+   "name": "Zaahen",
+   "gamesPicked": 34,
+   "picksFirstRotation": 11,
+   "picksSecondRotation": 23,
+   "bansPhase1": 7,
+   "bansPhase2": 6,
+   "bans": 13,
+   "blindPickRate": 0.3235294117647059
+  },
+  {
+   "champion": "Olaf",
+   "name": "Olaf",
+   "gamesPicked": 31,
+   "picksFirstRotation": 7,
+   "picksSecondRotation": 24,
+   "bansPhase1": 29,
+   "bansPhase2": 30,
+   "bans": 59,
+   "blindPickRate": 0.22580645161290322
+  },
+  {
+   "champion": "Leblanc",
+   "name": "Leblanc",
+   "gamesPicked": 30,
+   "picksFirstRotation": 7,
+   "picksSecondRotation": 23,
+   "bansPhase1": 13,
+   "bansPhase2": 38,
+   "bans": 51,
+   "blindPickRate": 0.23333333333333334
+  },
+  {
+   "champion": "Kennen",
+   "name": "Kennen",
+   "gamesPicked": 24,
+   "picksFirstRotation": 6,
+   "picksSecondRotation": 18,
+   "bansPhase1": 0,
+   "bansPhase2": 7,
+   "bans": 7,
+   "blindPickRate": 0.25
+  },
+  {
+   "champion": "Mel",
+   "name": "Mel",
+   "gamesPicked": 24,
+   "picksFirstRotation": 14,
+   "picksSecondRotation": 10,
+   "bansPhase1": 22,
+   "bansPhase2": 21,
+   "bans": 43,
+   "blindPickRate": 0.5833333333333334
+  },
+  {
+   "champion": "Thresh",
+   "name": "Thresh",
+   "gamesPicked": 24,
+   "picksFirstRotation": 7,
+   "picksSecondRotation": 17,
+   "bansPhase1": 1,
+   "bansPhase2": 11,
+   "bans": 12,
+   "blindPickRate": 0.2916666666666667
+  },
+  {
+   "champion": "RekSai",
+   "name": "RekSai",
+   "gamesPicked": 22,
+   "picksFirstRotation": 4,
+   "picksSecondRotation": 18,
+   "bansPhase1": 1,
+   "bansPhase2": 1,
+   "bans": 2,
+   "blindPickRate": 0.18181818181818182
+  },
+  {
+   "champion": "Qiyana",
+   "name": "Qiyana",
+   "gamesPicked": 20,
+   "picksFirstRotation": 9,
+   "picksSecondRotation": 11,
+   "bansPhase1": 15,
+   "bansPhase2": 11,
+   "bans": 26,
+   "blindPickRate": 0.45
+  },
+  {
+   "champion": "Yasuo",
+   "name": "Yasuo",
+   "gamesPicked": 20,
+   "picksFirstRotation": 10,
+   "picksSecondRotation": 10,
+   "bansPhase1": 2,
+   "bansPhase2": 13,
+   "bans": 15,
+   "blindPickRate": 0.5
+  },
+  {
+   "champion": "Pyke",
+   "name": "Pyke",
+   "gamesPicked": 19,
+   "picksFirstRotation": 3,
+   "picksSecondRotation": 16,
+   "bansPhase1": 2,
+   "bansPhase2": 10,
+   "bans": 12,
+   "blindPickRate": 0.15789473684210525
+  },
+  {
+   "champion": "Draven",
+   "name": "Draven",
+   "gamesPicked": 18,
+   "picksFirstRotation": 13,
+   "picksSecondRotation": 5,
+   "bansPhase1": 39,
+   "bansPhase2": 14,
+   "bans": 53,
+   "blindPickRate": 0.7222222222222222
+  },
+  {
+   "champion": "Volibear",
+   "name": "Volibear",
+   "gamesPicked": 17,
+   "picksFirstRotation": 5,
+   "picksSecondRotation": 12,
+   "bansPhase1": 8,
+   "bansPhase2": 3,
+   "bans": 11,
+   "blindPickRate": 0.29411764705882354
+  },
+  {
+   "champion": "Zed",
+   "name": "Zed",
+   "gamesPicked": 17,
+   "picksFirstRotation": 9,
+   "picksSecondRotation": 8,
+   "bansPhase1": 2,
+   "bansPhase2": 9,
+   "bans": 11,
+   "blindPickRate": 0.5294117647058824
+  },
+  {
+   "champion": "Vayne",
+   "name": "Vayne",
+   "gamesPicked": 16,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 15,
+   "bansPhase1": 4,
+   "bansPhase2": 45,
+   "bans": 49,
+   "blindPickRate": 0.0625
+  },
+  {
+   "champion": "Kled",
+   "name": "Kled",
+   "gamesPicked": 15,
+   "picksFirstRotation": 4,
+   "picksSecondRotation": 11,
+   "bansPhase1": 1,
+   "bansPhase2": 1,
+   "bans": 2,
+   "blindPickRate": 0.26666666666666666
+  },
+  {
+   "champion": "Malphite",
+   "name": "Malphite",
+   "gamesPicked": 15,
+   "picksFirstRotation": 4,
+   "picksSecondRotation": 11,
+   "bansPhase1": 33,
+   "bansPhase2": 9,
+   "bans": 42,
+   "blindPickRate": 0.26666666666666666
+  },
+  {
+   "champion": "TahmKench",
+   "name": "TahmKench",
+   "gamesPicked": 14,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 14,
+   "bansPhase1": 0,
+   "bansPhase2": 8,
+   "bans": 8,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Zoe",
+   "name": "Zoe",
+   "gamesPicked": 14,
+   "picksFirstRotation": 3,
+   "picksSecondRotation": 11,
+   "bansPhase1": 2,
+   "bansPhase2": 3,
+   "bans": 5,
+   "blindPickRate": 0.21428571428571427
+  },
+  {
+   "champion": "AurelionSol",
+   "name": "AurelionSol",
+   "gamesPicked": 13,
+   "picksFirstRotation": 4,
+   "picksSecondRotation": 9,
+   "bansPhase1": 1,
+   "bansPhase2": 11,
+   "bans": 12,
+   "blindPickRate": 0.3076923076923077
+  },
+  {
+   "champion": "Gangplank",
+   "name": "Gangplank",
+   "gamesPicked": 13,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 13,
+   "bansPhase1": 1,
+   "bansPhase2": 4,
+   "bans": 5,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Garen",
+   "name": "Garen",
+   "gamesPicked": 10,
+   "picksFirstRotation": 2,
+   "picksSecondRotation": 8,
+   "bansPhase1": 2,
+   "bansPhase2": 5,
+   "bans": 7,
+   "blindPickRate": 0.2
+  },
+  {
+   "champion": "Swain",
+   "name": "Swain",
+   "gamesPicked": 10,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 9,
+   "bansPhase1": 0,
+   "bansPhase2": 2,
+   "bans": 2,
+   "blindPickRate": 0.1
+  },
+  {
+   "champion": "Brand",
+   "name": "Brand",
+   "gamesPicked": 9,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 8,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0.1111111111111111
+  },
+  {
+   "champion": "Irelia",
+   "name": "Irelia",
+   "gamesPicked": 9,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 8,
+   "bansPhase1": 7,
+   "bansPhase2": 6,
+   "bans": 13,
+   "blindPickRate": 0.1111111111111111
+  },
+  {
+   "champion": "Vladimir",
+   "name": "Vladimir",
+   "gamesPicked": 9,
+   "picksFirstRotation": 2,
+   "picksSecondRotation": 7,
+   "bansPhase1": 0,
+   "bansPhase2": 2,
+   "bans": 2,
+   "blindPickRate": 0.2222222222222222
+  },
+  {
+   "champion": "Khazix",
+   "name": "Khazix",
+   "gamesPicked": 8,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 8,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Lissandra",
+   "name": "Lissandra",
+   "gamesPicked": 8,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 7,
+   "bansPhase1": 0,
+   "bansPhase2": 5,
+   "bans": 5,
+   "blindPickRate": 0.125
+  },
+  {
+   "champion": "Sett",
+   "name": "Sett",
+   "gamesPicked": 8,
+   "picksFirstRotation": 2,
+   "picksSecondRotation": 6,
+   "bansPhase1": 4,
+   "bansPhase2": 6,
+   "bans": 10,
+   "blindPickRate": 0.25
+  },
+  {
+   "champion": "Shyvana",
+   "name": "Shyvana",
+   "gamesPicked": 8,
+   "picksFirstRotation": 2,
+   "picksSecondRotation": 6,
+   "bansPhase1": 1,
+   "bansPhase2": 3,
+   "bans": 4,
+   "blindPickRate": 0.25
+  },
+  {
+   "champion": "Locke",
+   "name": "Locke",
+   "gamesPicked": 7,
+   "picksFirstRotation": 3,
+   "picksSecondRotation": 4,
+   "bansPhase1": 12,
+   "bansPhase2": 7,
+   "bans": 19,
+   "blindPickRate": 0.42857142857142855
+  },
+  {
+   "champion": "Taric",
+   "name": "Taric",
+   "gamesPicked": 7,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 6,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0.14285714285714285
+  },
+  {
+   "champion": "Urgot",
+   "name": "Urgot",
+   "gamesPicked": 7,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 6,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0.14285714285714285
+  },
+  {
+   "champion": "Xerath",
+   "name": "Xerath",
+   "gamesPicked": 7,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 7,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Diana",
+   "name": "Diana",
+   "gamesPicked": 6,
+   "picksFirstRotation": 2,
+   "picksSecondRotation": 4,
+   "bansPhase1": 1,
+   "bansPhase2": 0,
+   "bans": 1,
+   "blindPickRate": 0.3333333333333333
+  },
+  {
+   "champion": "Fiora",
+   "name": "Fiora",
+   "gamesPicked": 6,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 5,
+   "bansPhase1": 1,
+   "bansPhase2": 0,
+   "bans": 1,
+   "blindPickRate": 0.16666666666666666
+  },
+  {
+   "champion": "Kindred",
+   "name": "Kindred",
+   "gamesPicked": 6,
+   "picksFirstRotation": 3,
+   "picksSecondRotation": 3,
+   "bansPhase1": 1,
+   "bansPhase2": 5,
+   "bans": 6,
+   "blindPickRate": 0.5
+  },
+  {
+   "champion": "KogMaw",
+   "name": "KogMaw",
+   "gamesPicked": 6,
+   "picksFirstRotation": 2,
+   "picksSecondRotation": 4,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0.3333333333333333
+  },
+  {
+   "champion": "Morgana",
+   "name": "Morgana",
+   "gamesPicked": 6,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 5,
+   "bansPhase1": 3,
+   "bansPhase2": 1,
+   "bans": 4,
+   "blindPickRate": 0.16666666666666666
+  },
+  {
+   "champion": "Yuumi",
+   "name": "Yuumi",
+   "gamesPicked": 6,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 5,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0.16666666666666666
+  },
+  {
+   "champion": "Amumu",
+   "name": "Amumu",
+   "gamesPicked": 5,
+   "picksFirstRotation": 2,
+   "picksSecondRotation": 3,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0.4
+  },
+  {
+   "champion": "Soraka",
+   "name": "Soraka",
+   "gamesPicked": 5,
+   "picksFirstRotation": 3,
+   "picksSecondRotation": 2,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0.6
+  },
+  {
+   "champion": "Vex",
+   "name": "Vex",
+   "gamesPicked": 5,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 5,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Fiddlesticks",
+   "name": "Fiddlesticks",
+   "gamesPicked": 4,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 4,
+   "bansPhase1": 0,
+   "bansPhase2": 2,
+   "bans": 2,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Janna",
+   "name": "Janna",
+   "gamesPicked": 4,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 3,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0.25
+  },
+  {
+   "champion": "Lux",
+   "name": "Lux",
+   "gamesPicked": 4,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 3,
+   "bansPhase1": 0,
+   "bansPhase2": 3,
+   "bans": 3,
+   "blindPickRate": 0.25
+  },
+  {
+   "champion": "Warwick",
+   "name": "Warwick",
+   "gamesPicked": 4,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 3,
+   "bansPhase1": 6,
+   "bansPhase2": 8,
+   "bans": 14,
+   "blindPickRate": 0.25
+  },
+  {
+   "champion": "Mordekaiser",
+   "name": "Mordekaiser",
+   "gamesPicked": 3,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 3,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Nasus",
+   "name": "Nasus",
+   "gamesPicked": 3,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 3,
+   "bansPhase1": 4,
+   "bansPhase2": 3,
+   "bans": 7,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Riven",
+   "name": "Riven",
+   "gamesPicked": 3,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 2,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0.3333333333333333
+  },
+  {
+   "champion": "Tryndamere",
+   "name": "Tryndamere",
+   "gamesPicked": 3,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 3,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Udyr",
+   "name": "Udyr",
+   "gamesPicked": 3,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 2,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0.3333333333333333
+  },
+  {
+   "champion": "Veigar",
+   "name": "Veigar",
+   "gamesPicked": 3,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 3,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Zac",
+   "name": "Zac",
+   "gamesPicked": 3,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 3,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Zilean",
+   "name": "Zilean",
+   "gamesPicked": 3,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 3,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Ekko",
+   "name": "Ekko",
+   "gamesPicked": 2,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 1,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0.5
+  },
+  {
+   "champion": "Karthus",
+   "name": "Karthus",
+   "gamesPicked": 2,
+   "picksFirstRotation": 2,
+   "picksSecondRotation": 0,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 1
+  },
+  {
+   "champion": "Kassadin",
+   "name": "Kassadin",
+   "gamesPicked": 2,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 2,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Malzahar",
+   "name": "Malzahar",
+   "gamesPicked": 2,
+   "picksFirstRotation": 1,
+   "picksSecondRotation": 1,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0.5
+  },
+  {
+   "champion": "Nilah",
+   "name": "Nilah",
+   "gamesPicked": 2,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 2,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Quinn",
+   "name": "Quinn",
+   "gamesPicked": 2,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 2,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Sona",
+   "name": "Sona",
+   "gamesPicked": 2,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 2,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Twitch",
+   "name": "Twitch",
+   "gamesPicked": 2,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 2,
+   "bansPhase1": 0,
+   "bansPhase2": 3,
+   "bans": 3,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Darius",
+   "name": "Darius",
+   "gamesPicked": 1,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 1,
+   "bansPhase1": 1,
+   "bansPhase2": 1,
+   "bans": 2,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Hecarim",
+   "name": "Hecarim",
+   "gamesPicked": 1,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 1,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Rammus",
+   "name": "Rammus",
+   "gamesPicked": 1,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 1,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Singed",
+   "name": "Singed",
+   "gamesPicked": 1,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 1,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Talon",
+   "name": "Talon",
+   "gamesPicked": 1,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 1,
+   "bansPhase1": 0,
+   "bansPhase2": 0,
+   "bans": 0,
+   "blindPickRate": 0
+  },
+  {
+   "champion": "Graves",
+   "name": "Graves",
+   "gamesPicked": 0,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 0,
+   "bansPhase1": 0,
+   "bansPhase2": 1,
+   "bans": 1,
+   "blindPickRate": null
+  },
+  {
+   "champion": "Illaoi",
+   "name": "Illaoi",
+   "gamesPicked": 0,
+   "picksFirstRotation": 0,
+   "picksSecondRotation": 0,
+   "bansPhase1": 1,
+   "bansPhase2": 0,
+   "bans": 1,
+   "blindPickRate": null
+  }
+ ],
+ "teams": [
+  {
+   "team": "Cloud9 Kia",
+   "series": 53,
+   "games": 149,
+   "banTargets": [
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 36
+    },
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 28
+    },
+    {
+     "champion": "Orianna",
+     "name": "Orianna",
+     "count": 27
+    },
+    {
+     "champion": "Lucian",
+     "name": "Lucian",
+     "count": 26
+    },
+    {
+     "champion": "Karma",
+     "name": "Karma",
+     "count": 25
+    },
+    {
+     "champion": "Neeko",
+     "name": "Neeko",
+     "count": 23
+    },
+    {
+     "champion": "Nocturne",
+     "name": "Nocturne",
+     "count": 23
+    },
+    {
+     "champion": "Jayce",
+     "name": "Jayce",
+     "count": 22
+    },
+    {
+     "champion": "Cassiopeia",
+     "name": "Cassiopeia",
+     "count": 21
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 20
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 18
+    },
+    {
+     "champion": "Ezreal",
+     "name": "Ezreal",
+     "count": 17
+    },
+    {
+     "champion": "Corki",
+     "name": "Corki",
+     "count": 15
+    },
+    {
+     "champion": "Taliyah",
+     "name": "Taliyah",
+     "count": 15
+    },
+    {
+     "champion": "MonkeyKing",
+     "name": "MonkeyKing",
+     "count": 14
+    },
+    {
+     "champion": "Renekton",
+     "name": "Renekton",
+     "count": 13
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 12
+    },
+    {
+     "champion": "JarvanIV",
+     "name": "JarvanIV",
+     "count": 12
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 12
+    },
+    {
+     "champion": "Ambessa",
+     "name": "Ambessa",
+     "count": 11
+    }
+   ]
+  },
+  {
+   "team": "FlyQuest",
+   "series": 44,
+   "games": 114,
+   "banTargets": [
+    {
+     "champion": "Yone",
+     "name": "Yone",
+     "count": 41
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 34
+    },
+    {
+     "champion": "Gwen",
+     "name": "Gwen",
+     "count": 26
+    },
+    {
+     "champion": "Bard",
+     "name": "Bard",
+     "count": 25
+    },
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 25
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 25
+    },
+    {
+     "champion": "JarvanIV",
+     "name": "JarvanIV",
+     "count": 19
+    },
+    {
+     "champion": "Ziggs",
+     "name": "Ziggs",
+     "count": 18
+    },
+    {
+     "champion": "Aurora",
+     "name": "Aurora",
+     "count": 17
+    },
+    {
+     "champion": "Orianna",
+     "name": "Orianna",
+     "count": 14
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 15
+    },
+    {
+     "champion": "Taliyah",
+     "name": "Taliyah",
+     "count": 13
+    },
+    {
+     "champion": "XinZhao",
+     "name": "XinZhao",
+     "count": 13
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 12
+    },
+    {
+     "champion": "Bard",
+     "name": "Bard",
+     "count": 10
+    },
+    {
+     "champion": "Corki",
+     "name": "Corki",
+     "count": 10
+    },
+    {
+     "champion": "Orianna",
+     "name": "Orianna",
+     "count": 10
+    },
+    {
+     "champion": "Ezreal",
+     "name": "Ezreal",
+     "count": 9
+    },
+    {
+     "champion": "Alistar",
+     "name": "Alistar",
+     "count": 8
+    },
+    {
+     "champion": "Ambessa",
+     "name": "Ambessa",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "team": "LYON",
+   "series": 37,
+   "games": 97,
+   "banTargets": [
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 21
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 21
+    },
+    {
+     "champion": "Poppy",
+     "name": "Poppy",
+     "count": 20
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 19
+    },
+    {
+     "champion": "Ziggs",
+     "name": "Ziggs",
+     "count": 18
+    },
+    {
+     "champion": "Ambessa",
+     "name": "Ambessa",
+     "count": 16
+    },
+    {
+     "champion": "Ezreal",
+     "name": "Ezreal",
+     "count": 16
+    },
+    {
+     "champion": "Seraphine",
+     "name": "Seraphine",
+     "count": 16
+    },
+    {
+     "champion": "Gwen",
+     "name": "Gwen",
+     "count": 14
+    },
+    {
+     "champion": "Karma",
+     "name": "Karma",
+     "count": 14
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 14
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 12
+    },
+    {
+     "champion": "XinZhao",
+     "name": "XinZhao",
+     "count": 11
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 10
+    },
+    {
+     "champion": "Lulu",
+     "name": "Lulu",
+     "count": 10
+    },
+    {
+     "champion": "Ryze",
+     "name": "Ryze",
+     "count": 10
+    },
+    {
+     "champion": "Nocturne",
+     "name": "Nocturne",
+     "count": 9
+    },
+    {
+     "champion": "Yunara",
+     "name": "Yunara",
+     "count": 9
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 8
+    },
+    {
+     "champion": "Aurora",
+     "name": "Aurora",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "team": "Shopify Rebellion",
+   "series": 38,
+   "games": 97,
+   "banTargets": [
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 28
+    },
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 27
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 26
+    },
+    {
+     "champion": "Kalista",
+     "name": "Kalista",
+     "count": 24
+    },
+    {
+     "champion": "Karma",
+     "name": "Karma",
+     "count": 16
+    },
+    {
+     "champion": "Gwen",
+     "name": "Gwen",
+     "count": 14
+    },
+    {
+     "champion": "Jayce",
+     "name": "Jayce",
+     "count": 14
+    },
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 14
+    },
+    {
+     "champion": "Nautilus",
+     "name": "Nautilus",
+     "count": 13
+    },
+    {
+     "champion": "Neeko",
+     "name": "Neeko",
+     "count": 13
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "Ezreal",
+     "name": "Ezreal",
+     "count": 16
+    },
+    {
+     "champion": "XinZhao",
+     "name": "XinZhao",
+     "count": 15
+    },
+    {
+     "champion": "Corki",
+     "name": "Corki",
+     "count": 11
+    },
+    {
+     "champion": "Neeko",
+     "name": "Neeko",
+     "count": 11
+    },
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 11
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 9
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 9
+    },
+    {
+     "champion": "Lucian",
+     "name": "Lucian",
+     "count": 8
+    },
+    {
+     "champion": "Ryze",
+     "name": "Ryze",
+     "count": 8
+    },
+    {
+     "champion": "Taliyah",
+     "name": "Taliyah",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "team": "Disguised",
+   "series": 35,
+   "games": 88,
+   "banTargets": [
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 24
+    },
+    {
+     "champion": "JarvanIV",
+     "name": "JarvanIV",
+     "count": 19
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 19
+    },
+    {
+     "champion": "Kalista",
+     "name": "Kalista",
+     "count": 14
+    },
+    {
+     "champion": "Nocturne",
+     "name": "Nocturne",
+     "count": 14
+    },
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 14
+    },
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 14
+    },
+    {
+     "champion": "Yone",
+     "name": "Yone",
+     "count": 13
+    },
+    {
+     "champion": "Gwen",
+     "name": "Gwen",
+     "count": 12
+    },
+    {
+     "champion": "Poppy",
+     "name": "Poppy",
+     "count": 12
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 11
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 10
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 9
+    },
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 9
+    },
+    {
+     "champion": "Ryze",
+     "name": "Ryze",
+     "count": 9
+    },
+    {
+     "champion": "XinZhao",
+     "name": "XinZhao",
+     "count": 9
+    },
+    {
+     "champion": "Ambessa",
+     "name": "Ambessa",
+     "count": 8
+    },
+    {
+     "champion": "MonkeyKing",
+     "name": "MonkeyKing",
+     "count": 8
+    },
+    {
+     "champion": "Taliyah",
+     "name": "Taliyah",
+     "count": 8
+    },
+    {
+     "champion": "Aurora",
+     "name": "Aurora",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "team": "Team Liquid",
+   "series": 28,
+   "games": 86,
+   "banTargets": [
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 25
+    },
+    {
+     "champion": "Yone",
+     "name": "Yone",
+     "count": 23
+    },
+    {
+     "champion": "Orianna",
+     "name": "Orianna",
+     "count": 20
+    },
+    {
+     "champion": "Bard",
+     "name": "Bard",
+     "count": 17
+    },
+    {
+     "champion": "Cassiopeia",
+     "name": "Cassiopeia",
+     "count": 17
+    },
+    {
+     "champion": "Gwen",
+     "name": "Gwen",
+     "count": 17
+    },
+    {
+     "champion": "Nautilus",
+     "name": "Nautilus",
+     "count": 13
+    },
+    {
+     "champion": "JarvanIV",
+     "name": "JarvanIV",
+     "count": 12
+    },
+    {
+     "champion": "Jayce",
+     "name": "Jayce",
+     "count": 12
+    },
+    {
+     "champion": "Karma",
+     "name": "Karma",
+     "count": 12
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "Ryze",
+     "name": "Ryze",
+     "count": 12
+    },
+    {
+     "champion": "JarvanIV",
+     "name": "JarvanIV",
+     "count": 9
+    },
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 9
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 9
+    },
+    {
+     "champion": "XinZhao",
+     "name": "XinZhao",
+     "count": 9
+    },
+    {
+     "champion": "Annie",
+     "name": "Annie",
+     "count": 8
+    },
+    {
+     "champion": "Orianna",
+     "name": "Orianna",
+     "count": 8
+    },
+    {
+     "champion": "Renekton",
+     "name": "Renekton",
+     "count": 8
+    },
+    {
+     "champion": "Ashe",
+     "name": "Ashe",
+     "count": 7
+    },
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "team": "100 Thieves",
+   "series": 29,
+   "games": 70,
+   "banTargets": [
+    {
+     "champion": "Poppy",
+     "name": "Poppy",
+     "count": 33
+    },
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 23
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 20
+    },
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 16
+    },
+    {
+     "champion": "Taliyah",
+     "name": "Taliyah",
+     "count": 13
+    },
+    {
+     "champion": "Yorick",
+     "name": "Yorick",
+     "count": 12
+    },
+    {
+     "champion": "Annie",
+     "name": "Annie",
+     "count": 11
+    },
+    {
+     "champion": "Trundle",
+     "name": "Trundle",
+     "count": 10
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 10
+    },
+    {
+     "champion": "Aurora",
+     "name": "Aurora",
+     "count": 9
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "Sejuani",
+     "name": "Sejuani",
+     "count": 10
+    },
+    {
+     "champion": "Aurora",
+     "name": "Aurora",
+     "count": 8
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 7
+    },
+    {
+     "champion": "MonkeyKing",
+     "name": "MonkeyKing",
+     "count": 7
+    },
+    {
+     "champion": "Naafiri",
+     "name": "Naafiri",
+     "count": 7
+    },
+    {
+     "champion": "Yone",
+     "name": "Yone",
+     "count": 7
+    },
+    {
+     "champion": "Ambessa",
+     "name": "Ambessa",
+     "count": 6
+    },
+    {
+     "champion": "JarvanIV",
+     "name": "JarvanIV",
+     "count": 6
+    },
+    {
+     "champion": "MissFortune",
+     "name": "MissFortune",
+     "count": 6
+    },
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "team": "Dignitas",
+   "series": 31,
+   "games": 69,
+   "banTargets": [
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 17
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 17
+    },
+    {
+     "champion": "Bard",
+     "name": "Bard",
+     "count": 14
+    },
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 14
+    },
+    {
+     "champion": "Poppy",
+     "name": "Poppy",
+     "count": 14
+    },
+    {
+     "champion": "Neeko",
+     "name": "Neeko",
+     "count": 13
+    },
+    {
+     "champion": "Orianna",
+     "name": "Orianna",
+     "count": 13
+    },
+    {
+     "champion": "Ryze",
+     "name": "Ryze",
+     "count": 13
+    },
+    {
+     "champion": "Gwen",
+     "name": "Gwen",
+     "count": 10
+    },
+    {
+     "champion": "Karma",
+     "name": "Karma",
+     "count": 10
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "XinZhao",
+     "name": "XinZhao",
+     "count": 11
+    },
+    {
+     "champion": "Ezreal",
+     "name": "Ezreal",
+     "count": 10
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 8
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 7
+    },
+    {
+     "champion": "Jayce",
+     "name": "Jayce",
+     "count": 7
+    },
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 7
+    },
+    {
+     "champion": "Sejuani",
+     "name": "Sejuani",
+     "count": 7
+    },
+    {
+     "champion": "Taliyah",
+     "name": "Taliyah",
+     "count": 7
+    },
+    {
+     "champion": "Lulu",
+     "name": "Lulu",
+     "count": 6
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "team": "LOUD",
+   "series": 24,
+   "games": 57,
+   "banTargets": [
+    {
+     "champion": "Yone",
+     "name": "Yone",
+     "count": 32
+    },
+    {
+     "champion": "Jayce",
+     "name": "Jayce",
+     "count": 18
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 17
+    },
+    {
+     "champion": "Kalista",
+     "name": "Kalista",
+     "count": 15
+    },
+    {
+     "champion": "Gwen",
+     "name": "Gwen",
+     "count": 12
+    },
+    {
+     "champion": "Pantheon",
+     "name": "Pantheon",
+     "count": 12
+    },
+    {
+     "champion": "Neeko",
+     "name": "Neeko",
+     "count": 11
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 9
+    },
+    {
+     "champion": "Sejuani",
+     "name": "Sejuani",
+     "count": 9
+    },
+    {
+     "champion": "Ashe",
+     "name": "Ashe",
+     "count": 8
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "Rumble",
+     "name": "Rumble",
+     "count": 10
+    },
+    {
+     "champion": "Sejuani",
+     "name": "Sejuani",
+     "count": 8
+    },
+    {
+     "champion": "Orianna",
+     "name": "Orianna",
+     "count": 7
+    },
+    {
+     "champion": "Ezreal",
+     "name": "Ezreal",
+     "count": 6
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 6
+    },
+    {
+     "champion": "XinZhao",
+     "name": "XinZhao",
+     "count": 6
+    },
+    {
+     "champion": "Ahri",
+     "name": "Ahri",
+     "count": 5
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 5
+    },
+    {
+     "champion": "Renekton",
+     "name": "Renekton",
+     "count": 5
+    },
+    {
+     "champion": "Ryze",
+     "name": "Ryze",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "team": "Sentinels",
+   "series": 15,
+   "games": 46,
+   "banTargets": [
+    {
+     "champion": "Nocturne",
+     "name": "Nocturne",
+     "count": 30
+    },
+    {
+     "champion": "Akali",
+     "name": "Akali",
+     "count": 14
+    },
+    {
+     "champion": "Azir",
+     "name": "Azir",
+     "count": 12
+    },
+    {
+     "champion": "Nautilus",
+     "name": "Nautilus",
+     "count": 12
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 11
+    },
+    {
+     "champion": "Aurora",
+     "name": "Aurora",
+     "count": 9
+    },
+    {
+     "champion": "Jayce",
+     "name": "Jayce",
+     "count": 9
+    },
+    {
+     "champion": "Orianna",
+     "name": "Orianna",
+     "count": 8
+    },
+    {
+     "champion": "Sylas",
+     "name": "Sylas",
+     "count": 7
+    },
+    {
+     "champion": "Neeko",
+     "name": "Neeko",
+     "count": 6
+    }
+   ],
+   "firstRotationPicks": [
+    {
+     "champion": "JarvanIV",
+     "name": "JarvanIV",
+     "count": 10
+    },
+    {
+     "champion": "Orianna",
+     "name": "Orianna",
+     "count": 7
+    },
+    {
+     "champion": "Vi",
+     "name": "Vi",
+     "count": 7
+    },
+    {
+     "champion": "Renekton",
+     "name": "Renekton",
+     "count": 6
+    },
+    {
+     "champion": "Ashe",
+     "name": "Ashe",
+     "count": 5
+    },
+    {
+     "champion": "Nami",
+     "name": "Nami",
+     "count": 5
+    },
+    {
+     "champion": "Seraphine",
+     "name": "Seraphine",
+     "count": 5
+    },
+    {
+     "champion": "Varus",
+     "name": "Varus",
+     "count": 5
+    },
+    {
+     "champion": "Anivia",
+     "name": "Anivia",
+     "count": 4
+    },
+    {
+     "champion": "Bard",
+     "name": "Bard",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "crossCheck": {
+  "gamesCompared": 1575,
+  "picksCompared": 15519,
+  "picksAgreed": 15511,
+  "mismatches": 8,
+  "agreement": 0.9994845028674528,
+  "gridGames": 1697,
+  "datasetGames": 4905,
+  "unmatchedGridGames": 122,
+  "method": "Matched on team names (normalized, with org aliases), game number and kickoff time within 24h; compared the champion of every player present in both sources."
+ }
+}

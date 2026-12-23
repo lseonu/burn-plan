@@ -10,10 +10,11 @@ export function ModelCardPage() {
   const { data } = useApp();
   const d = data.dataset;
   const b = data.backtest;
+  const g = data.grid;
   const hashOk = b ? b.datasetHash === d.meta.datasetHash : false;
   const tname = new Map(d.tournaments.map((t) => [t.id, t]));
   return (
-    <Page title="Model Card" subtitle="What the model is, how it was measured, and where it falls short. Every number here is read from data/backtest.json and data/dataset.json.">
+    <Page title="Model Card" subtitle="What the model is, how it was measured, and where it falls short. Every number here is read from data/backtest.json, data/dataset.json and data/grid-aggregates.json.">
       <Card title="Held-out backtest: pick prediction" subtitle={b ? `Chronological split at ${b.cutoff}. Trained on ${b.trainRange.from} to ${b.trainRange.to}; tested on ${b.testRange.from} to ${b.testRange.to}.` : undefined}>
         {!b ? (
           <p className="rounded-lg bg-slate-950 p-4 text-sm text-slate-300 ring-1 ring-slate-800" data-testid="backtest-missing">Backtest not yet run - <code className="text-emerald-300">npm run backtest</code></p>
@@ -54,6 +55,38 @@ export function ModelCardPage() {
         )}
       </Card>
 
+      {g && (() => {
+        const cc = g.crossCheck;
+        return (
+          <Card title="Verified against GRID"
+            subtitle="Our Leaguepedia picks compared with the official GRID feed, game by game. Aggregates only; the raw GRID data stays outside this repository.">
+            <div className="mb-4 flex flex-wrap gap-2 text-sm">
+              <Chip tone="accent">{cc.gamesCompared.toLocaleString()} games compared · {cc.picksCompared.toLocaleString()} player picks</Chip>
+              <Chip tone={cc.mismatches === 0 ? 'slate' : 'warn'}>{cc.mismatches.toLocaleString()} mismatches</Chip>
+              {cc.gamesCompared < 10 && <Chip tone="warn">Small sample</Chip>}
+            </div>
+            <table className="w-full text-sm tabular-nums" data-testid="grid-verify">
+              <thead><tr className="text-left text-xs uppercase tracking-wide text-slate-500"><th className="py-2 font-medium">Measure</th><th className="text-right font-medium">Value</th></tr></thead>
+              <tbody>
+                {[
+                  ['Player picks that agree', cc.agreement === null ? 'n/a' : pct(cc.agreement, 2)],
+                  ['Picks compared', cc.picksCompared.toLocaleString()],
+                  ['Mismatches', cc.mismatches.toLocaleString()],
+                  ['Games compared', `${cc.gamesCompared.toLocaleString()} of ${cc.gridGames.toLocaleString()} GRID games`],
+                  ['GRID games with no match in our dataset', cc.unmatchedGridGames.toLocaleString()],
+                  ['GRID series aggregated', `${g.meta.seriesProcessed.toLocaleString()} series · ${g.meta.gamesProcessed.toLocaleString()} games`],
+                ].map(([label, value]) => (
+                  <tr key={label} className="border-t border-slate-800">
+                    <td className="py-1.5 text-slate-200">{label}</td><td className="text-right text-slate-100">{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-3 text-xs leading-relaxed text-slate-400">{cc.method} Generated {g.meta.generatedAt.slice(0, 16).replace('T', ' ')} UTC from {g.meta.source}. {g.meta.license}</p>
+          </Card>
+        );
+      })()}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card title="Data">
           <dl className="grid grid-cols-[140px_1fr] gap-y-2 text-sm">
@@ -62,7 +95,7 @@ export function ModelCardPage() {
             <dt className="text-slate-500">Fetched</dt><dd className="text-slate-200">{d.meta.fetchedAt}</dd>
             <dt className="text-slate-500">Size</dt><dd className="text-slate-200">{d.games.length.toLocaleString()} games · {d.series.length.toLocaleString()} series · {d.tournaments.length} tournaments · {d.teams.length} teams · {d.players.length} players</dd>
             <dt className="text-slate-500">Dataset hash</dt><dd className="truncate font-mono text-xs text-slate-300">{d.meta.datasetHash}</dd>
-            <dt className="text-slate-500">GRID data</dt><dd className="text-slate-200">GRID data: not used (Leaguepedia only)</dd>
+            <dt className="text-slate-500">GRID data</dt><dd className="text-slate-200">{g ? `Aggregates only (${g.meta.gamesProcessed.toLocaleString()} games across ${g.meta.seriesProcessed.toLocaleString()} series) from ${g.meta.source}; licensed for the hackathon only and never committed as raw data` : 'Not used (Leaguepedia only) - run npm run grid to add it'}</dd>
             <dt className="text-slate-500">License</dt><dd className="text-slate-300">{d.meta.attribution} <a className="text-amber-300 underline" href="https://lol.fandom.com/" target="_blank" rel="noreferrer">lol.fandom.com</a></dd>
           </dl>
         </Card>

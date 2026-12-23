@@ -8,3 +8,8 @@ playwright-report/
 .DS_Store
 .vercel
 .env*
+
+# Official GRID hackathon data: licensed for the hackathon only, never commit it or per-game extracts
+*.jsonl
+*.jsonl.zst
+data/grid-cache/

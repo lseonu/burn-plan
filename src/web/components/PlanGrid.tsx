@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { PlanResult } from '../../core/pipeline';
 import type { PlanCell } from '../../core/plan';
 import { ROLES } from '../../core/schema';
 import { ChampionIcon, LabelBadge } from './ui';
 import { useApp } from '../state';
 import { pct } from '../lib';
+import { blindPickLine, gridChampionIndex } from '../grid';
 
 export function BadgeLegend() {
   return (
@@ -19,6 +20,7 @@ export function BadgeLegend() {
 export function PlanGrid({ result }: { result: PlanResult }) {
   const { data } = useApp();
   const champ = (idx: number) => data.dataset.champions.find((c) => c.id === result.championIds[idx]);
+  const gridChampions = useMemo(() => gridChampionIndex(data.grid), [data.grid]);
   const [sel, setSel] = useState<{ g: number; r: number } | null>(null);
   const cells = result.plan.cells;
   const selected: PlanCell | null = sel ? cells[sel.g]?.[sel.r] ?? null : null;
@@ -85,6 +87,17 @@ export function PlanGrid({ result }: { result: PlanResult }) {
                 </div>
               </div>
               {selected.reason && <p className="rounded-lg bg-slate-900 p-3 text-slate-300" data-testid="cell-reason">{selected.reason}</p>}
+              {(() => {
+                const blind = c ? blindPickLine(gridChampions.get(c.key)) : null;
+                if (!blind) return null;
+                return (
+                  <p className="rounded-lg bg-slate-900 p-3 text-xs text-slate-300" data-testid="cell-grid">
+                    <b className="text-slate-200">Blind-pick rate (GRID):</b> {blind.text}
+                    {blind.smallSample && <span className="ml-1 text-amber-300">small sample</span>}
+                    <span className="mt-1 block text-slate-500">Share of this champion&apos;s picks taken in the first pick rotation (B1,R1,R2,B2,B3,R3), from official GRID data.</span>
+                  </p>
+                );
+              })()}
               {selected.weight !== undefined && (
                 <dl className="grid grid-cols-3 gap-2 text-center text-xs">
                   <div className="rounded bg-slate-900 p-2"><dt className="text-slate-500">own value</dt><dd className="font-semibold tabular-nums text-slate-200">{selected.own?.toFixed(2)}</dd></div>

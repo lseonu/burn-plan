@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const root = process.cwd();
 const out = join(root, 'public', 'data');
 mkdirSync(out, { recursive: true });
-for (const f of ['dataset.json', 'champions.json', 'backtest.json']) {
+for (const f of ['dataset.json', 'champions.json', 'backtest.json', 'grid-aggregates.json']) {
   const src = join(root, 'data', f);
   if (existsSync(src)) {
     copyFileSync(src, join(out, f));

@@ -7,6 +7,7 @@ import { Page } from '../components/Layout';
 import { TeamSelect } from '../components/TeamSelect';
 import { Card, Chip, btnGhost, btnPrimary, inputCls } from '../components/ui';
 import { detectedRuleFor, fmtDate, latestLineup, quickStartPair, teamSummaries } from '../lib';
+import { cloud9Matchup } from '../grid';
 
 export function SetupPage() {
   const { data, setup, updateSetup } = useApp();
@@ -14,6 +15,7 @@ export function SetupPage() {
   const nav = useNavigate();
   const teams = useMemo(() => teamSummaries(d, setup.asOf), [d, setup.asOf]);
   const pair = useMemo(() => quickStartPair(d), [d]);
+  const c9 = useMemo(() => cloud9Matchup(d), [d]);
   const tname = (id: number | null) => d.teams.find((t) => t.id === id)?.name ?? '—';
   const det = useMemo(() => detectedRuleFor(d, setup.teamA, setup.teamB), [d, setup.teamA, setup.teamB]);
   const same = setup.teamA !== null && setup.teamA === setup.teamB;
@@ -30,6 +32,13 @@ export function SetupPage() {
     updateSetup({ teamA: pair[0], teamB: pair[1], bestOf: 5, rule: r.rule, ruleSource: 'detected' });
     nav('/plan');
   };
+  // Cloud9 are "Cloud9 Kia" in the GRID data and "Cloud9" in ours.
+  const prepVsCloud9 = () => {
+    if (!c9) return;
+    const r = detectedRuleFor(d, c9.opponent, c9.c9);
+    updateSetup({ teamA: c9.opponent, teamB: c9.c9, bestOf: 5, rule: r.rule, ruleSource: 'detected' });
+    nav('/plan');
+  };
   const evidence = det.row
     ? `Detected from ${det.row.tournamentName}: ${det.row.multiGameSeries} multi-game series, ${det.row.withinRepeats} within-team repeats, ${det.row.crossRepeats} cross-team repeats${det.row.finalGameReset ? ', repeats only in deciding games (final-game reset)' : ''} → ${det.row.label}`
     : 'No rule evidence for these teams; defaulting to hard Fearless.';
@@ -42,6 +51,12 @@ export function SetupPage() {
         <Chip>{d.teams.length} teams · {d.champions.length} champions · {d.ruleDetection.filter((r) => r.label === 'hard' || r.label === 'soft').length} Fearless tournaments detected</Chip>
         {pair && (
           <button className={btnPrimary} onClick={quickStart} data-testid="quick-start">Try: {tname(pair[0])} vs {tname(pair[1])} (Bo5) →</button>
+        )}
+        {c9 && (
+          <button className={btnGhost} onClick={prepVsCloud9} data-testid="quick-start-c9"
+            title={`${tname(c9.opponent)} met Cloud9 ${c9.meetings} times in their most recent series`}>
+            Prep vs Cloud9 Kia: {tname(c9.opponent)} vs {tname(c9.c9)} (Bo5) →
+          </button>
         )}
       </div>
 
