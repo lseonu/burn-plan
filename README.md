@@ -8,7 +8,7 @@ the series (seeded Monte Carlo in a Web Worker), then an exact Hungarian assignm
 ![Plan screen](docs/img/plan.png)
 
 - **Live URL:** https://fearless-ledger-cloud9-x.vercel.app
-- **Demo video:** [ENTRANT TO ADD]
+- **Demo video:** https://youtu.be/ie0TyXo7g88
 - Free, keyless and static: there is no server and no API key is needed at runtime.
 
 ## Quick start
