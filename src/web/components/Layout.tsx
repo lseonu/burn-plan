@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 export const RIOT_DISCLAIMER = "Burn Plan isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.";
+
+const HOME_HREF = '#/';
 
 const NAV = [
   ['/', 'Setup'], ['/plan', 'Plan'], ['/ledger', 'Live Ledger'], ['/replay', 'Replay'], ['/scouting', 'Scouting'], ['/model', 'Model Card'],
@@ -11,13 +13,14 @@ export function Header({ nav = true }: { nav?: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
       <div className="mx-auto flex max-w-[1640px] items-center justify-between gap-6 px-6 py-3">
-        <Link to="/" className="flex items-center gap-3">
+        {/* The header also renders outside the router (loading and error screens), so this is a plain link to the HashRouter home. */}
+        <a href={HOME_HREF} className="flex items-center gap-3">
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={32} height={32} className="rounded-lg" />
           <div>
             <div className="text-base font-bold tracking-tight text-slate-50">Burn Plan</div>
             <div className="text-xs text-slate-400">Plan the whole Fearless series, not just the next pick</div>
           </div>
-        </Link>
+        </a>
         {nav && (
           <nav className="flex flex-wrap gap-1 text-sm" aria-label="Main">
             {NAV.map(([to, label]) => (
