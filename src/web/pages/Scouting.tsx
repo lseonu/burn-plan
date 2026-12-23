@@ -77,8 +77,8 @@ export function ScoutingPage() {
             <span className="text-sm text-slate-400">Draft tendencies from official GRID esports data ({data.grid?.meta.gamesProcessed.toLocaleString()} games across {data.grid?.meta.seriesProcessed.toLocaleString()} series), aggregated locally; no raw GRID data is stored in this app.</span>
           </div>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <GridTeamCard team={c9Grid} label="the team to prep against" />
-            {c9OpponentGrid && <GridTeamCard team={c9OpponentGrid} label={`most frequent recent opponent (${c9?.meetings} series)`} />}
+            <GridTeamCard team={c9Grid} label="self-scout: what opponents can read about us" />
+            {c9OpponentGrid && <GridTeamCard team={c9OpponentGrid} label={`opponent: met ${c9?.meetings} times recently`} />}
           </div>
         </section>
       )}
