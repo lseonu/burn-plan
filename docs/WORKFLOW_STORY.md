@@ -83,7 +83,7 @@ Playwright suite, and test the acceptance checks directly.
   feed events, aggregation and a cross-check) and `scripts/grid-aggregate.ts` (`npm run grid`), which streams all
   743 League of Legends series with Node's built-in zstd and writes `data/grid-aggregates.json`. In the app: a
   "blind-pick rate" line in every plan cell (how often a champion is picked in the first rotation, with a small-sample
-  flag), a "Prep vs Cloud9 Kia" quick start, Cloud9 Kia and opponent ban targets and first-rotation priorities on the
+  flag), a "Cloud9 Kia prep" quick start (after review, changed to plan for Cloud9 rather than the opponent), Cloud9 Kia and opponent ban targets and first-rotation priorities on the
   Scouting page, and a "Verified against GRID" block on the Model Card. 22 unit tests on a labelled synthetic fixture
   and a Playwright test for the Cloud9 Kia flow.
 - **Finding:** the cross-check matched 1,575 games present in both sources and compared 15,519 player

@@ -35,8 +35,8 @@ export function SetupPage() {
   // Cloud9 are "Cloud9 Kia" in the GRID data and "Cloud9" in ours.
   const prepVsCloud9 = () => {
     if (!c9) return;
-    const r = detectedRuleFor(d, c9.opponent, c9.c9);
-    updateSetup({ teamA: c9.opponent, teamB: c9.c9, bestOf: 5, rule: r.rule, ruleSource: 'detected' });
+    const r = detectedRuleFor(d, c9.c9, c9.opponent);
+    updateSetup({ teamA: c9.c9, teamB: c9.opponent, bestOf: 5, rule: r.rule, ruleSource: 'detected' });
     nav('/plan');
   };
   const evidence = det.row
@@ -49,14 +49,14 @@ export function SetupPage() {
       <div className="flex flex-wrap items-center gap-3">
         <Chip tone="accent" ><span data-testid="dataset-chip">{d.games.length.toLocaleString()} games · {d.series.length.toLocaleString()} series · {d.meta.dateRange.from} to {d.meta.dateRange.to} · source: Leaguepedia</span></Chip>
         <Chip>{d.teams.length} teams · {d.champions.length} champions · {d.ruleDetection.filter((r) => r.label === 'hard' || r.label === 'soft').length} Fearless tournaments detected</Chip>
-        {pair && (
-          <button className={btnPrimary} onClick={quickStart} data-testid="quick-start">Try: {tname(pair[0])} vs {tname(pair[1])} (Bo5) →</button>
-        )}
         {c9 && (
-          <button className={btnGhost} onClick={prepVsCloud9} data-testid="quick-start-c9"
+          <button className={btnPrimary} onClick={prepVsCloud9} data-testid="quick-start-c9"
             title={`${tname(c9.opponent)} met Cloud9 ${c9.meetings} times in their most recent series`}>
-            Prep vs Cloud9 Kia: {tname(c9.opponent)} vs {tname(c9.c9)} (Bo5) →
+            Cloud9 Kia prep: plan {tname(c9.c9)} vs {tname(c9.opponent)} (Bo5) →
           </button>
+        )}
+        {pair && (
+          <button className={c9 ? btnGhost : btnPrimary} onClick={quickStart} data-testid="quick-start">Try: {tname(pair[0])} vs {tname(pair[1])} (Bo5) →</button>
         )}
       </div>
 
