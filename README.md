@@ -8,7 +8,7 @@ the series (seeded Monte Carlo in a Web Worker), then an exact Hungarian assignm
 ![Plan screen](docs/img/plan.png)
 
 - **Live URL:** https://burn-plan-cloud9.vercel.app
-- **Demo video:** https://youtu.be/ie0TyXo7g88
+- **Demo video:** https://youtu.be/5-YXOti9Zzo
 - Free, keyless and static: there is no server and no API key is needed at runtime.
 
 ## Quick start
