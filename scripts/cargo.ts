@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 export const CARGO_ENDPOINT = 'https://lol.fandom.com/api.php';
 export const USER_AGENT =
-  'FearlessLedger/0.1 (open-source hackathon project; non-commercial; contact: <ENTRANT-CONTACT>)';
+  'FearlessLedger/0.1 (open-source hackathon project; non-commercial; contact: https://github.com/lseonu/fearless-ledger)';
 
 export interface CargoQuery {
   tables: string;
