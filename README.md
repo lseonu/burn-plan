@@ -128,14 +128,13 @@ main point of the tool.
 
 ## Built with JetBrains
 
-| Tool | What it is used for | Status |
+| Tool | What it was used for | Status |
 |---|---|---|
-| **WebStorm** (or IntelliJ IDEA Ultimate) | Shared run configurations committed in `.run/` (dev, test, Vitest core, backtest, fetch, normalize, build, plan CLI); reviewing changes in the diff viewer; inspections; Vitest runner | configs committed. IDE use: [ENTRANT TO CONFIRM] |
-| **Junie** | The four reserved tasks in [`JUNIE_TASKS.md`](JUNIE_TASKS.md): (1) Scouting CSV export and print stylesheet, (2) property-based tests for `hungarian.ts`/`rules.ts`, (3) Live Ledger accessibility and keyboard pass, (4) shareable Live Ledger URLs | ⏳ pending · ⏳ pending · ⏳ pending · ⏳ pending |
-| **AI Assistant** | [ENTRANT TO COMPLETE, or "not used"] | — |
+| **Junie** (JetBrains coding agent, CLI v26.9.7, Claude Opus 5 as model) | The four reserved tasks in [`JUNIE_TASKS.md`](JUNIE_TASKS.md): (1) Scouting CSV export and print stylesheet, (2) property-based tests for `hungarian.ts`/`rules.ts`, (3) Live Ledger accessibility and keyboard pass, (4) shareable Live Ledger URLs. Two were sent back after review and fixed by Junie. | ✅ done · ✅ done · ✅ done · ✅ done |
+| **WebStorm / IntelliJ IDEA** | Shared run configurations committed in `.run/` for anyone opening the project in a JetBrains IDE. The Junie work itself ran in the Junie CLI, not inside the IDE. | configs committed |
 
-The scaffolding and core build were done by an autonomous coding agent. Junie is used only for the reserved tasks
-above. The full account is in [`docs/WORKFLOW_STORY.md`](docs/WORKFLOW_STORY.md).
+The scaffolding and core build were done by an autonomous coding agent (Claude). Junie did only the reserved tasks
+above; each Junie commit says so in its message. The full account is in [`docs/WORKFLOW_STORY.md`](docs/WORKFLOW_STORY.md).
 
 ## License and attribution
 

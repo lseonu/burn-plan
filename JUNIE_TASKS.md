@@ -15,7 +15,7 @@ General workflow for every task:
 6. Take before/after screenshots for `docs/WORKFLOW_STORY.md`.
 7. Commit with a message that names Junie, e.g. `feat(scouting): CSV export and print stylesheet (implemented with Junie, reviewed in WebStorm)`.
 
-Status: all four are **pending**.
+Status: all four are **done** (commits `85b7719`, `fb24f6f`, `73cb70e`, `cad1b36`). They were run with the Junie CLI rather than inside WebStorm; see `docs/WORKFLOW_STORY.md`.
 
 ---
 
